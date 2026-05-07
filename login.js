@@ -172,12 +172,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 const user = result.user;
 
                 if (!user.emailVerified) {
+                    // Keep the user signed in briefly to allow resend, then sign out
+                    window._unverifiedUser = user;
+                    document.getElementById('resend-verify-box').style.display = 'block';
                     await auth.signOut();
-                    showToast('Please verify your email first. Check your inbox.', true);
+                    showToast('Email not verified. Check your inbox or resend the link.', true);
                     btnLogin.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
                     btnLogin.disabled = false;
                     return;
                 }
+                document.getElementById('resend-verify-box').style.display = 'none';
 
                 await saveUserToFirestore(user, user.displayName);
                 localStorage.setItem('sg_user', JSON.stringify({
@@ -261,6 +265,37 @@ document.addEventListener('DOMContentLoaded', () => {
                 showToast(msg, true);
                 btnSignup.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
                 btnSignup.disabled = false;
+            }
+        });
+    }
+
+    // ===== RESEND VERIFICATION =====
+    const btnResend = document.getElementById('btn-resend-verify');
+    if (btnResend) {
+        btnResend.addEventListener('click', async () => {
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            if (!email || !password) {
+                showToast('Enter your email and password above first.', true);
+                return;
+            }
+            btnResend.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            btnResend.disabled = true;
+            try {
+                const result = await auth.signInWithEmailAndPassword(email, password);
+                const user = result.user;
+                await user.sendEmailVerification();
+                await auth.signOut();
+                showToast('Verification email resent! Check your inbox.');
+                btnResend.innerHTML = '<i class="fas fa-check"></i> Email Sent!';
+                setTimeout(() => {
+                    btnResend.innerHTML = '<i class="fas fa-paper-plane"></i> Resend Verification Email';
+                    btnResend.disabled = false;
+                }, 4000);
+            } catch (err) {
+                showToast('Could not resend email. Check your credentials.', true);
+                btnResend.innerHTML = '<i class="fas fa-paper-plane"></i> Resend Verification Email';
+                btnResend.disabled = false;
             }
         });
     }

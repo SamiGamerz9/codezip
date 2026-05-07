@@ -76,6 +76,14 @@
                 <i class="fas fa-sign-in-alt"></i> Sign In
             </button>
 
+            <!-- Shown only when email is not verified -->
+            <div id="resend-verify-box" style="display:none; margin-top:1rem; background:rgba(255,165,0,0.1); border:1px solid rgba(255,165,0,0.3); border-radius:10px; padding:0.9rem 1rem; text-align:center;">
+                <p style="color:#ffb347; font-size:0.85rem; margin:0 0 0.6rem;">Email not verified. Check your inbox or resend the link.</p>
+                <button class="btn-resend" id="btn-resend-verify">
+                    <i class="fas fa-paper-plane"></i> Resend Verification Email
+                </button>
+            </div>
+
             <p class="switch-hint">Don't have an account? <a href="javascript:void(0)" onclick="switchTab('signup')">Sign Up</a></p>
         </div>
 

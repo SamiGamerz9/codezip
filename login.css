@@ -138,6 +138,17 @@ body { font-family:'Poppins',sans-serif; background:var(--bg); color:var(--text)
 .btn-auth:hover { opacity:0.88; transform:translateY(-1px); }
 .btn-auth:disabled { opacity:0.5; cursor:not-allowed; transform:none; }
 
+/* RESEND VERIFY BUTTON */
+.btn-resend {
+    background: rgba(255,179,71,0.15); border: 1px solid rgba(255,179,71,0.5);
+    color: #ffb347; padding: 0.55rem 1.2rem; border-radius: 8px;
+    font-size: 0.82rem; font-weight: 600; font-family: inherit;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;
+    transition: background 0.2s, transform 0.2s;
+}
+.btn-resend:hover { background: rgba(255,179,71,0.25); transform: translateY(-1px); }
+.btn-resend:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
 /* SWITCH HINT */
 .switch-hint { font-size:0.8rem; color:var(--muted); margin-top:1.2rem; }
 .switch-hint a { color:var(--primary); text-decoration:none; font-weight:600; }
