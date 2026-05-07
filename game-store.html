@@ -49,25 +49,13 @@
     <div id="support-overlay" class="gs-sidebar-overlay"></div>
 
     <!-- Store Hero Banner -->
-    <section class="store-hero">
+    <section class="store-hero" id="store-hero">
         <video autoplay muted loop playsinline class="store-hero-video">
             <source src="https://videos.pexels.com/video-files/3945078/3945078-uhd_2560_1440_25fps.mp4" type="video/mp4">
             <source src="https://assets.mixkit.co/videos/preview/mixkit-gaming-setup-34763-large.mp4" type="video/mp4">
         </video>
         <div class="store-hero-overlay"></div>
-        <div class="store-hero-content">
-            <span class="store-tag"><i class="fas fa-fire"></i> Featured Game</span>
-            <h1>Shadow Realm</h1>
-            <p>Enter a dark fantasy world filled with mythical beasts. Survive the shadows or become one.</p>
-            <div class="store-hero-actions">
-                <a href="game-sell.html" class="btn-primary">
-                    <i class="fas fa-shopping-bag"></i> Buy Now — $19.99
-                </a>
-                <a href="game-sell.html" class="btn-secondary">
-                    <i class="fas fa-play"></i> View Details
-                </a>
-            </div>
-        </div>
+        <div class="store-hero-content" id="store-hero-content"></div>
     </section>
 
     <!-- Main Store Content -->
@@ -88,156 +76,8 @@
             </div>
         </div>
 
-        <!-- Games Grid -->
-        <div class="games-grid" id="games-grid">
-
-            <div class="game-card" data-category="action rpg" data-name="Shadow Realm" data-price="19.99" onclick="window.location='game-sell.html'" style="cursor:pointer;">
-                <div class="game-card-img">
-                    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&q=80" alt="Shadow Realm">
-                    <span class="badge badge-new">New</span>
-                </div>
-                <div class="game-card-body">
-                    <div class="game-meta">
-                        <span class="game-genre"><i class="fas fa-dragon"></i> RPG / Action</span>
-                        <div class="game-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
-                            <span>4.5</span>
-                        </div>
-                    </div>
-                    <h3>Shadow Realm</h3>
-                    <p>Enter a dark fantasy world filled with mythical beasts and epic quests. Survive the shadows.</p>
-                    <div class="game-card-footer">
-                        <span class="game-price">$19.99</span>
-                        <a href="game-sell.html" class="btn-buy" onclick="event.stopPropagation()">
-                            <i class="fas fa-shopping-bag"></i> Buy Now
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="game-card" data-category="action" data-name="Neon Strike" data-price="24.99" onclick="window.location='game-sell.html'" style="cursor:pointer;">
-                <div class="game-card-img">
-                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&q=80" alt="Neon Strike">
-                    <span class="badge badge-hot">Hot</span>
-                </div>
-                <div class="game-card-body">
-                    <div class="game-meta">
-                        <span class="game-genre"><i class="fas fa-bolt"></i> Action</span>
-                        <div class="game-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-                            <span>5.0</span>
-                        </div>
-                    </div>
-                    <h3>Neon Strike</h3>
-                    <p>Fast-paced action shooter set in a glowing cyberpunk city. Outrun, outshoot, outlast.</p>
-                    <div class="game-card-footer">
-                        <span class="game-price">$24.99</span>
-                        <a href="game-sell.html" class="btn-buy" onclick="event.stopPropagation()">
-                            <i class="fas fa-shopping-bag"></i> Buy Now
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="game-card" data-category="strategy free" data-name="Galactic Wars" data-price="0" onclick="window.location='game-sell.html'" style="cursor:pointer;">
-                <div class="game-card-img">
-                    <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=600&q=80" alt="Galactic Wars">
-                    <span class="badge badge-free">Free</span>
-                </div>
-                <div class="game-card-body">
-                    <div class="game-meta">
-                        <span class="game-genre"><i class="fas fa-rocket"></i> Strategy</span>
-                        <div class="game-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
-                            <span>4.0</span>
-                        </div>
-                    </div>
-                    <h3>Galactic Wars</h3>
-                    <p>Command your fleet across the galaxy. Build alliances, conquer planets, dominate the universe.</p>
-                    <div class="game-card-footer">
-                        <span class="game-price free">Free to Play</span>
-                        <a href="game-sell.html" class="btn-buy btn-free" onclick="event.stopPropagation()">
-                            <i class="fas fa-play"></i> Play Now
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="game-card" data-category="rpg" data-name="Dragon Siege" data-price="29.99" onclick="window.location='game-sell.html'" style="cursor:pointer;">
-                <div class="game-card-img">
-                    <img src="https://images.unsplash.com/photo-1519744346361-7a029b427a59?w=600&q=80" alt="Dragon Siege">
-                    <span class="badge badge-sale">-30%</span>
-                </div>
-                <div class="game-card-body">
-                    <div class="game-meta">
-                        <span class="game-genre"><i class="fas fa-hat-wizard"></i> RPG</span>
-                        <div class="game-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
-                            <span>4.7</span>
-                        </div>
-                    </div>
-                    <h3>Dragon Siege</h3>
-                    <p>Forge your destiny in an epic fantasy. Raise dragons, build kingdoms, and wage war.</p>
-                    <div class="game-card-footer">
-                        <div class="price-group">
-                            <span class="game-price-old">$42.99</span>
-                            <span class="game-price">$29.99</span>
-                        </div>
-                        <a href="game-sell.html" class="btn-buy" onclick="event.stopPropagation()">
-                            <i class="fas fa-shopping-bag"></i> Buy Now
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="game-card" data-category="action strategy" data-name="Iron Fortress" data-price="14.99" onclick="window.location='game-sell.html'" style="cursor:pointer;">
-                <div class="game-card-img">
-                    <img src="https://images.unsplash.com/photo-1605647540924-852290f6b0d5?w=600&q=80" alt="Iron Fortress">
-                </div>
-                <div class="game-card-body">
-                    <div class="game-meta">
-                        <span class="game-genre"><i class="fas fa-shield-alt"></i> Action / Strategy</span>
-                        <div class="game-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
-                            <span>4.2</span>
-                        </div>
-                    </div>
-                    <h3>Iron Fortress</h3>
-                    <p>Defend your base, build defenses, and crush waves of incoming enemy forces.</p>
-                    <div class="game-card-footer">
-                        <span class="game-price">$14.99</span>
-                        <a href="game-sell.html" class="btn-buy" onclick="event.stopPropagation()">
-                            <i class="fas fa-shopping-bag"></i> Buy Now
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="game-card" data-category="action free" data-name="Void Runner" data-price="0" onclick="window.location='game-sell.html'" style="cursor:pointer;">
-                <div class="game-card-img">
-                    <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&q=80" alt="Void Runner">
-                    <span class="badge badge-free">Free</span>
-                </div>
-                <div class="game-card-body">
-                    <div class="game-meta">
-                        <span class="game-genre"><i class="fas fa-running"></i> Action</span>
-                        <div class="game-rating">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
-                            <span>4.1</span>
-                        </div>
-                    </div>
-                    <h3>Void Runner</h3>
-                    <p>Sprint through endless digital voids. Dodge obstacles, collect energy, beat your highscore.</p>
-                    <div class="game-card-footer">
-                        <span class="game-price free">Free to Play</span>
-                        <a href="game-sell.html" class="btn-buy btn-free" onclick="event.stopPropagation()">
-                            <i class="fas fa-play"></i> Play Now
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-        </div>
+        <!-- Games Grid (populated by JS from localStorage) -->
+        <div class="games-grid" id="games-grid"></div>
 
         <!-- No Results -->
         <div class="no-results" id="no-results" style="display:none;">

@@ -48,6 +48,7 @@
             <button class="snav-btn active" data-section="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</button>
             <button class="snav-btn" data-section="games"><i class="fas fa-gamepad"></i> Games</button>
             <button class="snav-btn" data-section="home-games"><i class="fas fa-home"></i> Home Games</button>
+            <button class="snav-btn" data-section="store-page"><i class="fas fa-store"></i> Store Page</button>
             <button class="snav-btn" data-section="users"><i class="fas fa-users"></i> Users</button>
             <button class="snav-btn" data-section="comments"><i class="fas fa-comments"></i> Comments</button>
             <button class="snav-btn" data-section="notifications"><i class="fas fa-bell"></i> Notifications</button>
@@ -135,6 +136,74 @@
                     <div class="admin-games-grid" id="home-games-admin-grid"></div>
                     <div class="empty-state" id="home-games-empty-admin" style="display:none;">
                         <i class="fas fa-home"></i><p>No home page game cards yet. Click "Add Card" to create one.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== STORE PAGE ===== -->
+        <section class="admin-section" id="section-store-page">
+            <div class="section-header">
+                <div>
+                    <h2>Store Page</h2>
+                    <p>Control the featured hero banner and game cards on the Game Store page.</p>
+                </div>
+            </div>
+
+            <!-- Featured Banner -->
+            <div class="admin-card" style="margin-bottom:1.5rem;">
+                <div class="admin-card-header">
+                    <h3><i class="fas fa-star"></i> Featured Hero Banner</h3>
+                    <button class="btn-add" id="btn-save-featured" style="padding:0.5rem 1.1rem;font-size:0.82rem;"><i class="fas fa-save"></i> Save Banner</button>
+                </div>
+                <div class="admin-card-body">
+                    <div class="form-row-2">
+                        <div class="form-group-admin">
+                            <label>Game Title <span class="req">*</span></label>
+                            <input type="text" id="sf-title" placeholder="Featured game title...">
+                        </div>
+                        <div class="form-group-admin">
+                            <label>Badge Text</label>
+                            <input type="text" id="sf-badge" placeholder="e.g. Featured Game">
+                        </div>
+                    </div>
+                    <div class="form-group-admin">
+                        <label>Description</label>
+                        <textarea id="sf-desc" rows="2" placeholder="Short description shown on the hero..."></textarea>
+                    </div>
+                    <div class="form-row-2">
+                        <div class="form-group-admin">
+                            <label>Price</label>
+                            <input type="text" id="sf-price" placeholder="e.g. $19.99">
+                        </div>
+                        <div class="form-group-admin">
+                            <label>Background Image URL <small style="font-weight:400;">(optional — uses video if empty)</small></label>
+                            <input type="url" id="sf-bgimage" placeholder="https://...image...">
+                        </div>
+                    </div>
+                    <div class="form-row-2">
+                        <div class="form-group-admin">
+                            <label>Buy Now Link</label>
+                            <input type="text" id="sf-buylink" placeholder="e.g. game-sell.html">
+                        </div>
+                        <div class="form-group-admin">
+                            <label>View Details Link</label>
+                            <input type="text" id="sf-detaillink" placeholder="e.g. game-detail.html?id=...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Store Game Cards -->
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h3><i class="fas fa-th-large"></i> Store Game Cards</h3>
+                    <button class="btn-add" id="btn-add-store-card"><i class="fas fa-plus"></i> Add Card</button>
+                </div>
+                <div class="admin-card-body">
+                    <div class="admin-games-grid" id="store-cards-admin-grid"></div>
+                    <div class="empty-state" id="store-cards-empty" style="display:none;">
+                        <i class="fas fa-store"></i><p>No store cards yet. Click "Add Card" to create one.</p>
                     </div>
                 </div>
             </div>
@@ -677,6 +746,81 @@
         <div class="modal-footer">
             <button class="btn-modal-cancel" id="hg-modal-cancel">Cancel</button>
             <button class="btn-modal-save" id="hg-modal-save"><i class="fas fa-save"></i> Save Card</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== STORE CARD MODAL ===== -->
+<div class="modal-overlay" id="sc-modal-overlay">
+    <div class="admin-modal" style="max-width:540px;">
+        <div class="modal-header">
+            <h3 id="sc-modal-title"><i class="fas fa-plus"></i> Add Store Card</h3>
+            <button class="modal-close" id="sc-modal-close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="form-row-2">
+                <div class="form-group-admin">
+                    <label>Game Title <span class="req">*</span></label>
+                    <input type="text" id="sc-title" placeholder="Game title...">
+                </div>
+                <div class="form-group-admin">
+                    <label>Genre</label>
+                    <input type="text" id="sc-genre" placeholder="e.g. Action / RPG">
+                </div>
+            </div>
+            <div class="form-group-admin">
+                <label>Description</label>
+                <textarea id="sc-desc" rows="2" placeholder="Short description..."></textarea>
+            </div>
+            <div class="form-group-admin">
+                <label>Cover Image URL <span class="req">*</span></label>
+                <input type="url" id="sc-cover" placeholder="https://...">
+            </div>
+            <div class="form-row-2">
+                <div class="form-group-admin">
+                    <label>Price</label>
+                    <input type="text" id="sc-price" placeholder="e.g. $19.99 or Free">
+                </div>
+                <div class="form-group-admin">
+                    <label>Old Price <small style="font-weight:400;">(for sale)</small></label>
+                    <input type="text" id="sc-oldprice" placeholder="e.g. $42.99">
+                </div>
+            </div>
+            <div class="form-row-2">
+                <div class="form-group-admin">
+                    <label>Badge</label>
+                    <select id="sc-badge">
+                        <option value="">None</option>
+                        <option value="New">New</option>
+                        <option value="Hot">Hot</option>
+                        <option value="Free">Free</option>
+                        <option value="Sale">Sale</option>
+                        <option value="Beta">Beta</option>
+                        <option value="Soon">Soon</option>
+                    </select>
+                </div>
+                <div class="form-group-admin">
+                    <label>Category <small style="font-weight:400;">(for filter)</small></label>
+                    <select id="sc-category">
+                        <option value="action">Action</option>
+                        <option value="rpg">RPG</option>
+                        <option value="strategy">Strategy</option>
+                        <option value="action rpg">Action / RPG</option>
+                        <option value="action strategy">Action / Strategy</option>
+                        <option value="strategy free">Strategy (Free)</option>
+                        <option value="action free">Action (Free)</option>
+                        <option value="free">Free</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group-admin">
+                <label>Link URL <small style="font-weight:400;">(where card takes the user)</small></label>
+                <input type="text" id="sc-link" placeholder="e.g. game-sell.html or game-detail.html?id=...">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-modal-cancel" id="sc-modal-cancel">Cancel</button>
+            <button class="btn-modal-save" id="sc-modal-save"><i class="fas fa-save"></i> Save Card</button>
         </div>
     </div>
 </div>

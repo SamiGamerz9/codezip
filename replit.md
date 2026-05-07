@@ -57,6 +57,15 @@ A gaming studio website with admin panel, game store, and individual game detail
 - index.html `script.js` reads `sg_home_games` to render the section dynamically
 - Empty state shown when no cards exist
 
+## Store Page Feature
+- `sg_store_featured` (localStorage) — hero banner: `{ title, desc, price, badge, buyLink, detailLink, bgImage }`
+- `sg_store_cards` (localStorage) — store game cards array: `{ id, title, desc, cover, genre, price, oldPrice, badge, category, link }`
+- Admin "Store Page" section controls both; seeded with default 6 games + Shadow Realm featured on first load
+- game-store.html hero + games-grid fully dynamic (no hardcoded cards)
+- `sg_admin_games` cards still shown separately below store cards (detail-page games)
+- Badge options: New, Hot, Free, Sale, Beta, Soon
+- Category used for filter tabs: action, rpg, strategy, free (or combos like "action rpg")
+
 ## Gotchas
 - Logo URL fix: `game.logo` (not `game.cover`) is used for the logo area in hero
 - Trailer only shows if YouTube URL provided; images only show if URLs filled

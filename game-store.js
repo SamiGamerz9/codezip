@@ -94,6 +94,116 @@ document.addEventListener('DOMContentLoaded', () => {
         navbar.style.background = window.scrollY > 60 ? 'rgba(5,5,5,0.99)' : 'rgba(10,10,10,0.88)';
     });
 
+    // ===================== STORE PAGE SYSTEM =====================
+    const STORE_FEATURED_KEY = 'sg_store_featured';
+    const STORE_CARDS_KEY    = 'sg_store_cards';
+
+    const DEFAULT_FEATURED = {
+        title: 'Shadow Realm',
+        desc:  'Enter a dark fantasy world filled with mythical beasts. Survive the shadows or become one.',
+        price: '$19.99', badge: 'Featured Game',
+        buyLink: 'game-sell.html', detailLink: 'game-sell.html', bgImage: ''
+    };
+
+    const DEFAULT_STORE_CARDS = [
+        { id:'sc_1', title:'Shadow Realm',  desc:'Enter a dark fantasy world filled with mythical beasts and epic quests. Survive the shadows.',         cover:'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&q=80', genre:'RPG / Action',      price:'$19.99', oldPrice:'',       badge:'New',  category:'action rpg',     link:'game-sell.html' },
+        { id:'sc_2', title:'Neon Strike',   desc:'Fast-paced action shooter set in a glowing cyberpunk city. Outrun, outshoot, outlast.',                 cover:'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&q=80', genre:'Action',            price:'$24.99', oldPrice:'',       badge:'Hot',  category:'action',          link:'game-sell.html' },
+        { id:'sc_3', title:'Galactic Wars', desc:'Command your fleet across the galaxy. Build alliances, conquer planets, dominate the universe.',        cover:'https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=600&q=80', genre:'Strategy',          price:'Free',   oldPrice:'',       badge:'Free', category:'strategy free',  link:'game-sell.html' },
+        { id:'sc_4', title:'Dragon Siege',  desc:'Forge your destiny in an epic fantasy. Raise dragons, build kingdoms, and wage war.',                   cover:'https://images.unsplash.com/photo-1519744346361-7a029b427a59?w=600&q=80', genre:'RPG',               price:'$29.99', oldPrice:'$42.99', badge:'Sale', category:'rpg',             link:'game-sell.html' },
+        { id:'sc_5', title:'Iron Fortress', desc:'Defend your base, build defenses, and crush waves of incoming enemy forces.',                           cover:'https://images.unsplash.com/photo-1605647540924-852290f6b0d5?w=600&q=80', genre:'Action / Strategy', price:'$14.99', oldPrice:'',       badge:'',     category:'action strategy', link:'game-sell.html' },
+        { id:'sc_6', title:'Void Runner',   desc:'Sprint through endless digital voids. Dodge obstacles, collect energy, beat your highscore.',           cover:'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&q=80', genre:'Action',            price:'Free',   oldPrice:'',       badge:'Free', category:'action free',    link:'game-sell.html' },
+    ];
+
+    function getStoreFeatured() { try { return JSON.parse(localStorage.getItem(STORE_FEATURED_KEY)) || DEFAULT_FEATURED; } catch(e) { return DEFAULT_FEATURED; } }
+    function getStoreCards()    { const r = localStorage.getItem(STORE_CARDS_KEY); if (r === null) return null; try { return JSON.parse(r) || []; } catch(e) { return []; } }
+
+    function seedStoreDefaults() {
+        if (!localStorage.getItem(STORE_FEATURED_KEY)) localStorage.setItem(STORE_FEATURED_KEY, JSON.stringify(DEFAULT_FEATURED));
+        if (!localStorage.getItem(STORE_CARDS_KEY))    localStorage.setItem(STORE_CARDS_KEY,    JSON.stringify(DEFAULT_STORE_CARDS));
+    }
+
+    function renderStoreHero() {
+        const f = getStoreFeatured();
+        const heroContent = document.getElementById('store-hero-content');
+        if (!heroContent) return;
+        const heroSection = document.getElementById('store-hero');
+        if (f.bgImage && heroSection) {
+            const vid = heroSection.querySelector('.store-hero-video');
+            if (vid) vid.style.display = 'none';
+            heroSection.style.cssText += `;background-image:url('${f.bgImage}');background-size:cover;background-position:center;`;
+        }
+        heroContent.innerHTML = `
+            <span class="store-tag"><i class="fas fa-fire"></i> ${f.badge || 'Featured Game'}</span>
+            <h1>${f.title || ''}</h1>
+            <p>${f.desc || ''}</p>
+            <div class="store-hero-actions">
+                <a href="${f.buyLink || 'game-sell.html'}" class="btn-primary"><i class="fas fa-shopping-bag"></i> Buy Now${f.price ? ' — ' + f.price : ''}</a>
+                <a href="${f.detailLink || 'game-sell.html'}" class="btn-secondary"><i class="fas fa-play"></i> View Details</a>
+            </div>`;
+    }
+
+    function storeBadgeHtml(badge, price) {
+        const isFr = !price || ['free','0','free to play'].includes((price+'').toLowerCase());
+        if (badge === 'Free' || (isFr && !badge)) return '<span class="badge badge-free">Free</span>';
+        if (badge === 'Hot')  return '<span class="badge badge-hot">Hot</span>';
+        if (badge === 'Sale') return '<span class="badge badge-sale">Sale</span>';
+        if (badge === 'Beta' || badge === 'New') return '<span class="badge badge-new">' + badge + '</span>';
+        if (badge === 'Soon') return '<span class="badge badge-coming">Soon</span>';
+        return '';
+    }
+
+    function buildStoreCard(card) {
+        const isFree       = !card.price || ['free','0','free to play'].includes((card.price+'').toLowerCase());
+        const priceDisplay = isFree ? 'Free to Play' : card.price;
+        const btnClass     = isFree ? 'btn-buy btn-free' : 'btn-buy';
+        const btnIcon      = isFree ? '<i class="fas fa-play"></i> Play Now' : '<i class="fas fa-shopping-bag"></i> Buy Now';
+        const link         = card.link || 'game-sell.html';
+        const wishlisted   = isInWishlist(card.id);
+        const priceHtml    = card.oldPrice
+            ? `<div class="price-group"><span class="game-price-old">${card.oldPrice}</span><span class="game-price">${priceDisplay}</span></div>`
+            : `<span class="game-price ${isFree ? 'free' : ''}">${priceDisplay}</span>`;
+        return `
+        <div class="game-card store-static-card"
+             data-category="${card.category || 'action'}" data-name="${(card.title||'').toLowerCase()}"
+             data-price="${isFree ? 0 : 1}" data-id="${card.id}" style="cursor:pointer;"
+             onclick="window.location='${link}'">
+            <div class="game-card-img">
+                ${card.cover ? `<img src="${card.cover}" alt="${card.title}" onerror="this.parentElement.innerHTML='<div class=\\'no-cover-icon\\'><i class=\\'fas fa-gamepad\\'></i></div>'">` : '<div class="no-cover-icon"><i class="fas fa-gamepad"></i></div>'}
+                ${storeBadgeHtml(card.badge, card.price)}
+                <button class="card-wl-btn ${wishlisted ? 'wl-active' : ''}" data-store-id="${card.id}"
+                        title="${wishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'}" onclick="event.stopPropagation()">
+                    <i class="${wishlisted ? 'fas' : 'far'} fa-heart"></i>
+                </button>
+            </div>
+            <div class="game-card-body">
+                <div class="game-meta"><span class="game-genre"><i class="fas fa-gamepad"></i> ${card.genre || 'Action'}</span></div>
+                <h3>${card.title}</h3>
+                ${card.desc ? `<p>${card.desc}</p>` : ''}
+                <div class="game-card-footer">
+                    ${priceHtml}
+                    <a href="${link}" class="${btnClass}" onclick="event.stopPropagation()">${btnIcon}</a>
+                </div>
+            </div>
+        </div>`;
+    }
+
+    function renderStoreCards() {
+        let cards = getStoreCards();
+        if (cards === null) { seedStoreDefaults(); cards = DEFAULT_STORE_CARDS; }
+        gamesGrid.innerHTML = cards.map(buildStoreCard).join('');
+        gamesGrid.querySelectorAll('.card-wl-btn[data-store-id]').forEach(btn => {
+            const card = cards.find(c => String(c.id) === String(btn.dataset.storeId));
+            if (card) btn.addEventListener('click', () => {
+                toggleWishlist(card, btn);
+                btn.querySelector('i').className = isInWishlist(card.id) ? 'fas fa-heart' : 'far fa-heart';
+            });
+        });
+    }
+
+    seedStoreDefaults();
+    renderStoreHero();
+    renderStoreCards();
+
     // ===================== LOAD ADMIN GAMES =====================
     const GAMES_KEY  = 'sg_admin_games';
     const gamesGrid  = document.getElementById('games-grid');

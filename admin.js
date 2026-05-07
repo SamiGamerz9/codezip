@@ -128,6 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (btn.dataset.section === 'users') loadUsersSection();
             if (btn.dataset.section === 'comments') loadComments();
             if (btn.dataset.section === 'home-games') renderHomeGamesAdmin();
+            if (btn.dataset.section === 'store-page') renderStorePage();
             // Close mobile sidebar
             adminSidebar.classList.remove('mobile-open');
         });
@@ -959,6 +960,150 @@ document.addEventListener('DOMContentLoaded', () => {
             showToast('Home game card deleted.');
         });
     };
+
+    // ===== STORE PAGE MANAGEMENT =====
+    const STORE_FEATURED_KEY_A = 'sg_store_featured';
+    const STORE_CARDS_KEY_A    = 'sg_store_cards';
+
+    function getStoreFeatured() { try { return JSON.parse(localStorage.getItem(STORE_FEATURED_KEY_A)) || {}; } catch(e) { return {}; } }
+    function saveStoreFeatured(o) { localStorage.setItem(STORE_FEATURED_KEY_A, JSON.stringify(o)); }
+    function getStoreCards()    { try { return JSON.parse(localStorage.getItem(STORE_CARDS_KEY_A))    || []; } catch(e) { return []; } }
+    function saveStoreCards(a)  { localStorage.setItem(STORE_CARDS_KEY_A,    JSON.stringify(a)); }
+
+    function renderStorePage() {
+        const f = getStoreFeatured();
+        document.getElementById('sf-title').value      = f.title      || '';
+        document.getElementById('sf-badge').value      = f.badge      || 'Featured Game';
+        document.getElementById('sf-desc').value       = f.desc       || '';
+        document.getElementById('sf-price').value      = f.price      || '';
+        document.getElementById('sf-bgimage').value    = f.bgImage    || '';
+        document.getElementById('sf-buylink').value    = f.buyLink    || '';
+        document.getElementById('sf-detaillink').value = f.detailLink || '';
+        renderStoreCardsAdmin();
+    }
+
+    function renderStoreCardsAdmin() {
+        const cards = getStoreCards();
+        const grid  = document.getElementById('store-cards-admin-grid');
+        const empty = document.getElementById('store-cards-empty');
+        if (!grid) return;
+        if (cards.length === 0) {
+            grid.innerHTML = '';
+            if (empty) empty.style.display = 'flex';
+        } else {
+            if (empty) empty.style.display = 'none';
+            grid.innerHTML = cards.map(c => `
+                <div class="admin-game-card">
+                    <div class="agc-cover">
+                        ${c.cover ? `<img src="${c.cover}" alt="${c.title}">` : '<div class="agc-cover-placeholder"><i class="fas fa-gamepad"></i></div>'}
+                        ${c.badge ? `<span class="agc-status status-badge active">${c.badge}</span>` : ''}
+                    </div>
+                    <div class="agc-body">
+                        <div class="agc-title">${c.title}</div>
+                        <div class="agc-meta">
+                            <span><i class="fas fa-tag"></i> ${c.price || 'Free'}</span>
+                            <span><i class="fas fa-layer-group"></i> ${c.genre || '—'}</span>
+                        </div>
+                        <div class="agc-actions">
+                            <button class="btn-edit-row" onclick="editStoreCard('${c.id}')"><i class="fas fa-pen"></i> Edit</button>
+                            <button class="btn-del-row"  onclick="deleteStoreCard('${c.id}')"><i class="fas fa-trash"></i> Delete</button>
+                        </div>
+                    </div>
+                </div>`).join('');
+        }
+    }
+
+    document.getElementById('btn-save-featured').addEventListener('click', () => {
+        const title = document.getElementById('sf-title').value.trim();
+        if (!title) { showToast('Featured title is required.', 'error'); return; }
+        saveStoreFeatured({
+            title,
+            badge:      document.getElementById('sf-badge').value.trim() || 'Featured Game',
+            desc:       document.getElementById('sf-desc').value.trim(),
+            price:      document.getElementById('sf-price').value.trim(),
+            bgImage:    document.getElementById('sf-bgimage').value.trim(),
+            buyLink:    document.getElementById('sf-buylink').value.trim() || 'game-sell.html',
+            detailLink: document.getElementById('sf-detaillink').value.trim() || 'game-sell.html',
+        });
+        showToast('Featured banner saved!');
+    });
+
+    let editingStoreCardId = null;
+
+    function clearScForm() {
+        ['sc-title','sc-genre','sc-desc','sc-cover','sc-price','sc-oldprice','sc-link'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('sc-badge').value    = '';
+        document.getElementById('sc-category').value = 'action';
+    }
+    function fillScForm(c) {
+        document.getElementById('sc-title').value     = c.title    || '';
+        document.getElementById('sc-genre').value     = c.genre    || '';
+        document.getElementById('sc-desc').value      = c.desc     || '';
+        document.getElementById('sc-cover').value     = c.cover    || '';
+        document.getElementById('sc-price').value     = c.price    || '';
+        document.getElementById('sc-oldprice').value  = c.oldPrice || '';
+        document.getElementById('sc-badge').value     = c.badge    || '';
+        document.getElementById('sc-category').value  = c.category || 'action';
+        document.getElementById('sc-link').value      = c.link     || '';
+    }
+
+    document.getElementById('btn-add-store-card').addEventListener('click', () => {
+        editingStoreCardId = null;
+        document.getElementById('sc-modal-title').innerHTML = '<i class="fas fa-plus"></i> Add Store Card';
+        clearScForm();
+        openModal('sc-modal-overlay');
+    });
+
+    document.getElementById('sc-modal-save').addEventListener('click', () => {
+        const title = document.getElementById('sc-title').value.trim();
+        const cover = document.getElementById('sc-cover').value.trim();
+        if (!title) { showToast('Title is required.', 'error'); return; }
+        if (!cover) { showToast('Cover image URL is required.', 'error'); return; }
+        const data = {
+            title, cover,
+            genre:    document.getElementById('sc-genre').value.trim(),
+            desc:     document.getElementById('sc-desc').value.trim(),
+            price:    document.getElementById('sc-price').value.trim(),
+            oldPrice: document.getElementById('sc-oldprice').value.trim(),
+            badge:    document.getElementById('sc-badge').value,
+            category: document.getElementById('sc-category').value,
+            link:     document.getElementById('sc-link').value.trim() || 'game-sell.html',
+        };
+        const cards = getStoreCards();
+        if (editingStoreCardId) {
+            const idx = cards.findIndex(c => c.id === editingStoreCardId);
+            if (idx !== -1) cards[idx] = Object.assign(cards[idx], data);
+            showToast('Store card updated!');
+        } else {
+            data.id = 'sc_' + Date.now();
+            cards.push(data);
+            showToast('Store card added!');
+        }
+        saveStoreCards(cards);
+        closeModal('sc-modal-overlay');
+        renderStoreCardsAdmin();
+    });
+
+    window.editStoreCard = function(id) {
+        const card = getStoreCards().find(c => c.id === id);
+        if (!card) return;
+        editingStoreCardId = id;
+        document.getElementById('sc-modal-title').innerHTML = '<i class="fas fa-pen"></i> Edit Store Card';
+        fillScForm(card);
+        openModal('sc-modal-overlay');
+    };
+
+    window.deleteStoreCard = function(id) {
+        openConfirm('Delete this store card?', () => {
+            saveStoreCards(getStoreCards().filter(c => c.id !== id));
+            renderStoreCardsAdmin();
+            showToast('Store card deleted.');
+        });
+    };
+
+    document.getElementById('sc-modal-close').addEventListener('click',  () => closeModal('sc-modal-overlay'));
+    document.getElementById('sc-modal-cancel').addEventListener('click', () => closeModal('sc-modal-overlay'));
+    document.getElementById('sc-modal-overlay').addEventListener('click', e => { if (e.target.id === 'sc-modal-overlay') closeModal('sc-modal-overlay'); });
 
     document.getElementById('hg-modal-close').addEventListener('click', () => closeModal('hg-modal-overlay'));
     document.getElementById('hg-modal-cancel').addEventListener('click', () => closeModal('hg-modal-overlay'));
