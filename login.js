@@ -252,8 +252,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Set display name
                 await user.updateProfile({ displayName: username });
 
-                // Send verification email
-                await user.sendEmailVerification();
+                // Send verification email with redirect back to login
+                const actionSettings = { url: window.location.origin + '/login.html', handleCodeInApp: false };
+                await user.sendEmailVerification(actionSettings);
 
                 // Save to Firestore
                 await saveUserToFirestore(user, username);
@@ -266,8 +267,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.getElementById('form-verify').style.display = '';
                 document.getElementById('tab-login').classList.remove('active');
                 document.getElementById('tab-signup').classList.remove('active');
-                document.getElementById('verify-msg').textContent =
-                    `We've sent a verification link to ${email}. Click the link in your email to verify your account, then come back and sign in.`;
+                document.getElementById('verify-msg').innerHTML =
+                    `We've sent a verification link to <strong>${email}</strong>.<br><br>
+                    <span style="color:#ffb347;"><i class="fas fa-exclamation-triangle"></i> Check your <strong>Spam / Junk</strong> folder too — it sometimes lands there.</span><br><br>
+                    Click the link in the email to verify, then come back here and sign in.`;
 
                 btnSignup.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
                 btnSignup.disabled = false;
@@ -331,9 +334,10 @@ document.addEventListener('DOMContentLoaded', () => {
             try {
                 const result = await auth.signInWithEmailAndPassword(email, password);
                 const user = result.user;
-                await user.sendEmailVerification();
+                const actionSettings = { url: window.location.origin + '/login.html', handleCodeInApp: false };
+                await user.sendEmailVerification(actionSettings);
                 await auth.signOut();
-                showToast('Verification email resent! Check your inbox.');
+                showToast('Verification email resent! Also check Spam folder.');
                 btnResend.innerHTML = '<i class="fas fa-check"></i> Email Sent!';
                 setTimeout(() => {
                     btnResend.innerHTML = '<i class="fas fa-paper-plane"></i> Resend Verification Email';
