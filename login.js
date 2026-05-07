@@ -193,11 +193,28 @@ document.addEventListener('DOMContentLoaded', () => {
                 setTimeout(() => window.location.href = 'index.html', 1200);
             } catch (err) {
                 let msg = 'Sign-in failed. Please try again.';
-                if (err.code === 'auth/user-not-found') msg = 'No account found with this email.';
-                if (err.code === 'auth/wrong-password') msg = 'Incorrect password.';
-                if (err.code === 'auth/invalid-email') msg = 'Invalid email address.';
-                if (err.code === 'auth/too-many-requests') msg = 'Too many attempts. Try again later.';
-                if (err.code === 'auth/invalid-credential') msg = 'Incorrect email or password.';
+                if (err.code === 'auth/invalid-email') {
+                    msg = 'Invalid email address.';
+                } else if (err.code === 'auth/too-many-requests') {
+                    msg = 'Too many failed attempts. Try again later or reset your password.';
+                } else if (err.code === 'auth/user-not-found') {
+                    msg = 'No account found with this email.';
+                } else if (err.code === 'auth/wrong-password') {
+                    msg = 'Wrong password. Please try again.';
+                } else if (err.code === 'auth/invalid-credential') {
+                    // Firebase now returns this for both wrong email & wrong password.
+                    // Check if email exists to give a precise message.
+                    try {
+                        const methods = await auth.fetchSignInMethodsForEmail(email);
+                        if (methods && methods.length > 0) {
+                            msg = 'Wrong password. Please try again.';
+                        } else {
+                            msg = 'No account found with this email.';
+                        }
+                    } catch (_) {
+                        msg = 'Incorrect email or password.';
+                    }
+                }
                 showToast(msg, true);
                 btnLogin.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
                 btnLogin.disabled = false;
