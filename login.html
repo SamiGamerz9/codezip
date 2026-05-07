@@ -84,7 +84,28 @@
                 </button>
             </div>
 
-            <p class="switch-hint">Don't have an account? <a href="javascript:void(0)" onclick="switchTab('signup')">Sign Up</a></p>
+            <p class="switch-hint">
+                Don't have an account? <a href="javascript:void(0)" onclick="switchTab('signup')">Sign Up</a>
+                &nbsp;·&nbsp; <a href="javascript:void(0)" onclick="switchTab('forgot')">Forgot Password?</a>
+            </p>
+        </div>
+
+        <!-- ===== FORGOT PASSWORD FORM ===== -->
+        <div id="form-forgot" style="display:none;">
+            <div class="verify-icon"><i class="fas fa-key"></i></div>
+            <h1 class="login-title">Reset Password</h1>
+            <p class="login-sub">Enter your email and we'll send you a reset link.</p>
+
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="forgot-email" placeholder="Email address" autocomplete="email">
+            </div>
+
+            <button class="btn-auth" id="btn-forgot">
+                <i class="fas fa-paper-plane"></i> Send Reset Link
+            </button>
+
+            <p class="switch-hint"><a href="javascript:void(0)" onclick="switchTab('login')"><i class="fas fa-arrow-left"></i> Back to Sign In</a></p>
         </div>
 
         <!-- ===== SIGN UP FORM ===== -->

@@ -149,6 +149,9 @@ body { font-family:'Poppins',sans-serif; background:var(--bg); color:var(--text)
 .btn-resend:hover { background: rgba(255,179,71,0.25); transform: translateY(-1px); }
 .btn-resend:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
+/* FORGOT PASSWORD ICON */
+.verify-icon .fa-key { color: var(--primary); }
+
 /* SWITCH HINT */
 .switch-hint { font-size:0.8rem; color:var(--muted); margin-top:1.2rem; }
 .switch-hint a { color:var(--primary); text-decoration:none; font-weight:600; }

@@ -12,9 +12,10 @@ function togglePass(inputId, btn) {
 
 // Switch between Login / Sign Up tabs
 function switchTab(tab) {
-    document.getElementById('form-login').style.display = tab === 'login' ? '' : 'none';
+    document.getElementById('form-login').style.display  = tab === 'login'  ? '' : 'none';
     document.getElementById('form-signup').style.display = tab === 'signup' ? '' : 'none';
     document.getElementById('form-verify').style.display = tab === 'verify' ? '' : 'none';
+    document.getElementById('form-forgot').style.display = tab === 'forgot' ? '' : 'none';
     document.getElementById('tab-login').classList.toggle('active', tab === 'login');
     document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
 }
@@ -263,6 +264,41 @@ document.addEventListener('DOMContentLoaded', () => {
                 btnSignup.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
                 btnSignup.disabled = false;
             }
+        });
+    }
+
+    // ===== FORGOT PASSWORD =====
+    const btnForgot = document.getElementById('btn-forgot');
+    if (btnForgot) {
+        btnForgot.addEventListener('click', async () => {
+            const email = document.getElementById('forgot-email').value.trim();
+            if (!email) { showToast('Please enter your email address.', true); return; }
+
+            btnForgot.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            btnForgot.disabled = true;
+
+            try {
+                await auth.sendPasswordResetEmail(email);
+                showToast('Reset link sent! Check your inbox.');
+                btnForgot.innerHTML = '<i class="fas fa-check"></i> Email Sent!';
+                setTimeout(() => {
+                    btnForgot.innerHTML = '<i class="fas fa-paper-plane"></i> Send Reset Link';
+                    btnForgot.disabled = false;
+                    document.getElementById('forgot-email').value = '';
+                    switchTab('login');
+                }, 3000);
+            } catch (err) {
+                let msg = 'Could not send reset email. Try again.';
+                if (err.code === 'auth/user-not-found') msg = 'No account found with this email.';
+                if (err.code === 'auth/invalid-email') msg = 'Invalid email address.';
+                showToast(msg, true);
+                btnForgot.innerHTML = '<i class="fas fa-paper-plane"></i> Send Reset Link';
+                btnForgot.disabled = false;
+            }
+        });
+
+        document.getElementById('forgot-email').addEventListener('keydown', e => {
+            if (e.key === 'Enter') btnForgot.click();
         });
     }
 
