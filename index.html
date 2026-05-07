@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SG Games | Professional Gaming Studio</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <span class="logo">SG Games</span>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="game-store.html">Games</a></li>
+                <li><a href="#community">Community</a></li>
+                <li><a href="#" class="nav-sgcraft">SGCraft</a></li>
+                <li><a href="about-us.html">About Us</a></li>
+                <li><a href="javascript:void(0)" id="support-trigger">Support</a></li>
+                <li id="nav-auth-item"><a href="login.html" class="nav-login-btn"><i class="fas fa-user"></i> Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Support Sidebar -->
+    <div id="support-sidebar" class="sidebar">
+        <a href="javascript:void(0)" class="closebtn" id="close-sidebar">&times;</a>
+        <div class="sidebar-content">
+            <a href="support.html"><i class="fas fa-headset"></i> Support</a>
+            <a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+            <a href="privacy-policy.html"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+            <a href="work-with-us.html"><i class="fas fa-handshake"></i> Work With Us</a>
+            <a href="report-bug.html"><i class="fas fa-bug"></i> Report Bug / Feedback</a>
+        </div>
+    </div>
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <canvas id="hero-canvas"></canvas>
+        <video autoplay muted loop playsinline id="hero-video">
+            <source src="https://videos.pexels.com/video-files/3945078/3945078-uhd_2560_1440_25fps.mp4" type="video/mp4">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-gaming-setup-34763-large.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content reveal">
+            <h1>SG Games</h1>
+            <p>Pushing the boundaries of immersive digital experiences.</p>
+            <p>Crafting worlds that resonate with players globally.</p>
+            <a href="game-store.html" class="btn">Explore Games</a>
+        </div>
+    </section>
+
+    <!-- Our Games Section -->
+    <section id="games" class="section games-section">
+        <div class="section-bg" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1920&q=80');"></div>
+        <div class="container reveal">
+            <h2>Our Games</h2>
+            <div class="games-grid" id="home-games-grid">
+                <!-- Loaded dynamically from localStorage by script.js -->
+            </div>
+            <div class="home-games-empty" id="home-games-empty" style="display:none;">
+                <i class="fas fa-gamepad"></i>
+                <p>Games coming soon. Check back later!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reach Section -->
+    <section id="reach" class="section reach-section">
+        <div class="section-bg" style="background-image: url('https://images.unsplash.com/photo-1560419015-7c427e8ae5ba?w=1920&q=80');"></div>
+        <div class="container reveal">
+            <h2>Our Reach</h2>
+            <p class="reach-subtitle">SG Games is growing worldwide — connecting players across every corner of the globe.</p>
+            <div class="reach-grid">
+                <div class="reach-card">
+                    <i class="fas fa-users"></i>
+                    <h3>2M+</h3>
+                    <p>Active Players</p>
+                </div>
+                <div class="reach-card">
+                    <i class="fas fa-globe"></i>
+                    <h3>50+</h3>
+                    <p>Countries Reached</p>
+                </div>
+                <div class="reach-card">
+                    <i class="fas fa-gamepad"></i>
+                    <h3>10+</h3>
+                    <p>Games Released</p>
+                </div>
+                <div class="reach-card">
+                    <i class="fas fa-star"></i>
+                    <h3>4.8★</h3>
+                    <p>Average Rating</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community" class="section community-section">
+        <div class="section-bg" style="background-image: url('https://images.unsplash.com/photo-1560253023-3ec5d502959f?w=1920&q=80');"></div>
+        <div class="container reveal">
+            <h2>Community</h2>
+            <p>Join millions of players. Share your journey, compete in tournaments, and be part of something bigger.</p>
+            <a href="https://discord.gg/CZTMpndwvZ" target="_blank" class="btn" style="margin-top:2rem; display:inline-block;">Join Community</a>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="section about-section">
+        <div class="section-bg" style="background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1920&q=80');"></div>
+        <div class="container reveal">
+            <h2>About Us</h2>
+            <p>SG Games is a leading developer in the industry, committed to innovation and quality.</p>
+            <p>Our team of visionaries works tirelessly to bring you the best gaming content.</p>
+        </div>
+    </section>
+
+    <!-- Social Section -->
+    <section id="social" class="section social-section">
+        <div class="section-bg" style="background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1920&q=80');"></div>
+        <div class="container reveal">
+            <h2>Social</h2>
+            <p>Follow us and stay updated on new releases, events, and exclusive content.</p>
+            <div class="social-links">
+                <a href="https://x.com/SG_Games99" target="_blank"><i class="fab fa-twitter"></i> Twitter</a>
+                <a href="https://discord.gg/CZTMpndwvZ" target="_blank"><i class="fab fa-discord"></i> Discord</a>
+                <a href="https://www.instagram.com/sg_games99?igsh=MTRvYmsyeGx0Z2lwYQ==" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+                <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+                <a href="https://www.youtube.com/@SG_Games99/" target="_blank"><i class="fab fa-youtube"></i> YouTube</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Bar above footer -->
+    <div class="pre-footer-social">
+        <a href="https://x.com/SG_Games99" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="https://discord.gg/CZTMpndwvZ" target="_blank" title="Discord"><i class="fab fa-discord"></i></a>
+        <a href="https://www.instagram.com/sg_games99?igsh=MTRvYmsyeGx0Z2lwYQ==" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.youtube.com/@SG_Games99/" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-left">
+                &copy; 2021 - 2026 SG Games &mdash; All Rights Reserved
+            </div>
+            <div class="footer-right">
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="#">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="navbar-auth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

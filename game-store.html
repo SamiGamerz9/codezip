@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SG Games Store | Buy & Play</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+    <link rel="stylesheet" href="game-store.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <span class="logo">SG Games</span>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="game-store.html" class="active">Games</a></li>
+                <li><a href="index.html#community">Community</a></li>
+                <li><a href="#" class="nav-sgcraft">SGCraft</a></li>
+                <li><a href="about-us.html">About Us</a></li>
+                <li><a href="javascript:void(0)" id="support-trigger">Support</a></li>
+                <li>
+                    <a href="wishlist.html" class="nav-wishlist-btn" id="nav-wishlist-btn" title="My Wishlist">
+                        <i class="fas fa-heart"></i>
+                        <span class="wl-nav-count" id="wl-nav-count" style="display:none;"></span>
+                    </a>
+                </li>
+                <li id="nav-auth-item"><a href="login.html" class="nav-login-btn"><i class="fas fa-user"></i> Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Support Sidebar -->
+    <div id="support-sidebar" class="gs-sidebar">
+        <a href="javascript:void(0)" class="gs-closebtn" id="close-sidebar">&times;</a>
+        <div class="gs-sidebar-content">
+            <a href="support.html"><i class="fas fa-headset"></i> Support</a>
+            <a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+            <a href="privacy-policy.html"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+            <a href="work-with-us.html"><i class="fas fa-handshake"></i> Work With Us</a>
+            <a href="report-bug.html"><i class="fas fa-bug"></i> Report Bug / Feedback</a>
+        </div>
+    </div>
+    <div id="support-overlay" class="gs-sidebar-overlay"></div>
+
+    <!-- Store Hero Banner -->
+    <section class="store-hero">
+        <video autoplay muted loop playsinline class="store-hero-video">
+            <source src="https://videos.pexels.com/video-files/3945078/3945078-uhd_2560_1440_25fps.mp4" type="video/mp4">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-gaming-setup-34763-large.mp4" type="video/mp4">
+        </video>
+        <div class="store-hero-overlay"></div>
+        <div class="store-hero-content">
+            <span class="store-tag"><i class="fas fa-fire"></i> Featured Game</span>
+            <h1>Shadow Realm</h1>
+            <p>Enter a dark fantasy world filled with mythical beasts. Survive the shadows or become one.</p>
+            <div class="store-hero-actions">
+                <a href="game-sell.html" class="btn-primary">
+                    <i class="fas fa-shopping-bag"></i> Buy Now — $19.99
+                </a>
+                <a href="game-sell.html" class="btn-secondary">
+                    <i class="fas fa-play"></i> View Details
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Store Content -->
+    <main class="store-main">
+
+        <!-- Search & Filter Bar -->
+        <div class="store-controls">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search games...">
+            </div>
+            <div class="filter-tabs" id="filter-tabs">
+                <button class="filter-btn active" data-filter="all">All Games</button>
+                <button class="filter-btn" data-filter="action">Action</button>
+                <button class="filter-btn" data-filter="rpg">RPG</button>
+                <button class="filter-btn" data-filter="strategy">Strategy</button>
+                <button class="filter-btn" data-filter="free">Free</button>
+            </div>
+        </div>
+
+        <!-- Games Grid -->
+        <div class="games-grid" id="games-grid">
+
+            <div class="game-card" data-category="action rpg" data-name="Shadow Realm" data-price="19.99" onclick="window.location='game-sell.html'" style="cursor:pointer;">
+                <div class="game-card-img">
+                    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&q=80" alt="Shadow Realm">
+                    <span class="badge badge-new">New</span>
+                </div>
+                <div class="game-card-body">
+                    <div class="game-meta">
+                        <span class="game-genre"><i class="fas fa-dragon"></i> RPG / Action</span>
+                        <div class="game-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            <span>4.5</span>
+                        </div>
+                    </div>
+                    <h3>Shadow Realm</h3>
+                    <p>Enter a dark fantasy world filled with mythical beasts and epic quests. Survive the shadows.</p>
+                    <div class="game-card-footer">
+                        <span class="game-price">$19.99</span>
+                        <a href="game-sell.html" class="btn-buy" onclick="event.stopPropagation()">
+                            <i class="fas fa-shopping-bag"></i> Buy Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-card" data-category="action" data-name="Neon Strike" data-price="24.99" onclick="window.location='game-sell.html'" style="cursor:pointer;">
+                <div class="game-card-img">
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&q=80" alt="Neon Strike">
+                    <span class="badge badge-hot">Hot</span>
+                </div>
+                <div class="game-card-body">
+                    <div class="game-meta">
+                        <span class="game-genre"><i class="fas fa-bolt"></i> Action</span>
+                        <div class="game-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span>5.0</span>
+                        </div>
+                    </div>
+                    <h3>Neon Strike</h3>
+                    <p>Fast-paced action shooter set in a glowing cyberpunk city. Outrun, outshoot, outlast.</p>
+                    <div class="game-card-footer">
+                        <span class="game-price">$24.99</span>
+                        <a href="game-sell.html" class="btn-buy" onclick="event.stopPropagation()">
+                            <i class="fas fa-shopping-bag"></i> Buy Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-card" data-category="strategy free" data-name="Galactic Wars" data-price="0" onclick="window.location='game-sell.html'" style="cursor:pointer;">
+                <div class="game-card-img">
+                    <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=600&q=80" alt="Galactic Wars">
+                    <span class="badge badge-free">Free</span>
+                </div>
+                <div class="game-card-body">
+                    <div class="game-meta">
+                        <span class="game-genre"><i class="fas fa-rocket"></i> Strategy</span>
+                        <div class="game-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                            <span>4.0</span>
+                        </div>
+                    </div>
+                    <h3>Galactic Wars</h3>
+                    <p>Command your fleet across the galaxy. Build alliances, conquer planets, dominate the universe.</p>
+                    <div class="game-card-footer">
+                        <span class="game-price free">Free to Play</span>
+                        <a href="game-sell.html" class="btn-buy btn-free" onclick="event.stopPropagation()">
+                            <i class="fas fa-play"></i> Play Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-card" data-category="rpg" data-name="Dragon Siege" data-price="29.99" onclick="window.location='game-sell.html'" style="cursor:pointer;">
+                <div class="game-card-img">
+                    <img src="https://images.unsplash.com/photo-1519744346361-7a029b427a59?w=600&q=80" alt="Dragon Siege">
+                    <span class="badge badge-sale">-30%</span>
+                </div>
+                <div class="game-card-body">
+                    <div class="game-meta">
+                        <span class="game-genre"><i class="fas fa-hat-wizard"></i> RPG</span>
+                        <div class="game-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            <span>4.7</span>
+                        </div>
+                    </div>
+                    <h3>Dragon Siege</h3>
+                    <p>Forge your destiny in an epic fantasy. Raise dragons, build kingdoms, and wage war.</p>
+                    <div class="game-card-footer">
+                        <div class="price-group">
+                            <span class="game-price-old">$42.99</span>
+                            <span class="game-price">$29.99</span>
+                        </div>
+                        <a href="game-sell.html" class="btn-buy" onclick="event.stopPropagation()">
+                            <i class="fas fa-shopping-bag"></i> Buy Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-card" data-category="action strategy" data-name="Iron Fortress" data-price="14.99" onclick="window.location='game-sell.html'" style="cursor:pointer;">
+                <div class="game-card-img">
+                    <img src="https://images.unsplash.com/photo-1605647540924-852290f6b0d5?w=600&q=80" alt="Iron Fortress">
+                </div>
+                <div class="game-card-body">
+                    <div class="game-meta">
+                        <span class="game-genre"><i class="fas fa-shield-alt"></i> Action / Strategy</span>
+                        <div class="game-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                            <span>4.2</span>
+                        </div>
+                    </div>
+                    <h3>Iron Fortress</h3>
+                    <p>Defend your base, build defenses, and crush waves of incoming enemy forces.</p>
+                    <div class="game-card-footer">
+                        <span class="game-price">$14.99</span>
+                        <a href="game-sell.html" class="btn-buy" onclick="event.stopPropagation()">
+                            <i class="fas fa-shopping-bag"></i> Buy Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-card" data-category="action free" data-name="Void Runner" data-price="0" onclick="window.location='game-sell.html'" style="cursor:pointer;">
+                <div class="game-card-img">
+                    <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&q=80" alt="Void Runner">
+                    <span class="badge badge-free">Free</span>
+                </div>
+                <div class="game-card-body">
+                    <div class="game-meta">
+                        <span class="game-genre"><i class="fas fa-running"></i> Action</span>
+                        <div class="game-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                            <span>4.1</span>
+                        </div>
+                    </div>
+                    <h3>Void Runner</h3>
+                    <p>Sprint through endless digital voids. Dodge obstacles, collect energy, beat your highscore.</p>
+                    <div class="game-card-footer">
+                        <span class="game-price free">Free to Play</span>
+                        <a href="game-sell.html" class="btn-buy btn-free" onclick="event.stopPropagation()">
+                            <i class="fas fa-play"></i> Play Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- No Results -->
+        <div class="no-results" id="no-results" style="display:none;">
+            <i class="fas fa-search"></i>
+            <p>No games found. Try a different search or filter.</p>
+        </div>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Social Bar above footer -->
+    <div class="pre-footer-social">
+        <a href="https://x.com/SG_Games99" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="https://discord.gg/CZTMpndwvZ" target="_blank" title="Discord"><i class="fab fa-discord"></i></a>
+        <a href="https://www.instagram.com/sg_games99?igsh=MTRvYmsyeGx0Z2lwYQ==" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.youtube.com/@SG_Games99/" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-left">
+                &copy; 2021 - 2026 SG Games &mdash; All Rights Reserved
+            </div>
+            <div class="footer-right">
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="#">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="navbar-auth.js"></script>
+    <script src="game-store.js"></script>
+</body>
+</html>

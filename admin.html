@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel — SG Games</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ===== LOGIN GATE ===== -->
+<div class="admin-login-screen" id="admin-login-screen">
+    <div class="admin-login-box">
+        <div class="admin-login-logo">
+            <i class="fas fa-shield-alt"></i>
+            <span>SG Admin</span>
+        </div>
+        <h2>Admin Access</h2>
+        <p>Enter your admin credentials to continue</p>
+        <div class="login-field">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="admin-email" placeholder="Admin Email">
+        </div>
+        <div class="login-field">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="admin-password" placeholder="Password">
+        </div>
+        <div class="login-err" id="login-err" style="display:none;"></div>
+        <button class="btn-admin-login" id="btn-admin-login">
+            <i class="fas fa-sign-in-alt"></i> Sign In
+        </button>
+        <a href="index.html" class="back-to-site"><i class="fas fa-arrow-left"></i> Back to Site</a>
+    </div>
+</div>
+
+<!-- ===== ADMIN PANEL ===== -->
+<div class="admin-panel" id="admin-panel" style="display:none;">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+        <div class="sidebar-logo">
+            <i class="fas fa-shield-alt"></i>
+            <span>SG Admin</span>
+        </div>
+        <nav class="sidebar-nav">
+            <button class="snav-btn active" data-section="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</button>
+            <button class="snav-btn" data-section="games"><i class="fas fa-gamepad"></i> Games</button>
+            <button class="snav-btn" data-section="home-games"><i class="fas fa-home"></i> Home Games</button>
+            <button class="snav-btn" data-section="users"><i class="fas fa-users"></i> Users</button>
+            <button class="snav-btn" data-section="comments"><i class="fas fa-comments"></i> Comments</button>
+            <button class="snav-btn" data-section="notifications"><i class="fas fa-bell"></i> Notifications</button>
+            <button class="snav-btn" data-section="settings"><i class="fas fa-cog"></i> Settings</button>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="index.html" class="sidebar-link-sm"><i class="fas fa-globe"></i> View Site</a>
+            <button class="sidebar-link-sm logout-btn" id="admin-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </aside>
+
+    <!-- Mobile top bar -->
+    <div class="admin-topbar">
+        <button class="topbar-toggle" id="sidebar-toggle"><i class="fas fa-bars"></i></button>
+        <span class="topbar-title" id="topbar-title">Dashboard</span>
+        <div class="topbar-user" id="topbar-user"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="admin-main" id="admin-main">
+
+        <!-- ===== DASHBOARD ===== -->
+        <section class="admin-section active" id="section-dashboard">
+            <div class="section-header">
+                <h2>Dashboard</h2>
+                <p>Welcome back, Admin. Here's an overview of SG Games.</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-box-icon games"><i class="fas fa-gamepad"></i></div>
+                    <div class="stat-box-info">
+                        <div class="stat-box-val" id="dash-games-count">—</div>
+                        <div class="stat-box-label">Total Games</div>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-icon users"><i class="fas fa-users"></i></div>
+                    <div class="stat-box-info">
+                        <div class="stat-box-val" id="dash-users-count">—</div>
+                        <div class="stat-box-label">Registered Users</div>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-icon comments"><i class="fas fa-comments"></i></div>
+                    <div class="stat-box-info">
+                        <div class="stat-box-val" id="dash-comments-count">—</div>
+                        <div class="stat-box-label">Total Comments</div>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-icon notifs"><i class="fas fa-bell"></i></div>
+                    <div class="stat-box-info">
+                        <div class="stat-box-val" id="dash-notifs-count">—</div>
+                        <div class="stat-box-label">Notifications Sent</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dash-grid">
+                <div class="admin-card">
+                    <div class="admin-card-header"><h3><i class="fas fa-gamepad"></i> Recent Games</h3></div>
+                    <div class="admin-card-body" id="dash-recent-games"><div class="empty-state"><i class="fas fa-gamepad"></i><p>No games yet</p></div></div>
+                </div>
+                <div class="admin-card">
+                    <div class="admin-card-header"><h3><i class="fas fa-users"></i> Recent Users</h3></div>
+                    <div class="admin-card-body" id="dash-recent-users"><div class="empty-state"><i class="fas fa-user"></i><p>No users yet</p></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== HOME GAMES ===== -->
+        <section class="admin-section" id="section-home-games">
+            <div class="section-header">
+                <div>
+                    <h2>Home Page Games</h2>
+                    <p>Manage the game cards shown in the "Our Games" section on the home page.</p>
+                </div>
+                <button class="btn-add" id="btn-add-home-game"><i class="fas fa-plus"></i> Add Card</button>
+            </div>
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h3><i class="fas fa-home"></i> Home Page Game Cards</h3>
+                </div>
+                <div class="admin-card-body">
+                    <div class="admin-games-grid" id="home-games-admin-grid"></div>
+                    <div class="empty-state" id="home-games-empty-admin" style="display:none;">
+                        <i class="fas fa-home"></i><p>No home page game cards yet. Click "Add Card" to create one.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== GAMES ===== -->
+        <section class="admin-section" id="section-games">
+            <div class="section-header">
+                <div>
+                    <h2>Games Management</h2>
+                    <p>Add, edit, and delete games shown on the website.</p>
+                </div>
+                <button class="btn-add" id="btn-add-game"><i class="fas fa-plus"></i> Add Game</button>
+            </div>
+            <div class="admin-card">
+                <div class="admin-card-header search-header">
+                    <h3><i class="fas fa-list"></i> All Games</h3>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="games-search" placeholder="Search games...">
+                    </div>
+                </div>
+                <div class="admin-card-body">
+                    <div class="admin-games-grid" id="admin-games-grid"></div>
+                    <div class="empty-state" id="games-empty" style="display:none;">
+                        <i class="fas fa-gamepad"></i><p>No games added yet. Click "Add Game" to get started.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== USERS ===== -->
+        <section class="admin-section" id="section-users">
+            <div class="section-header">
+                <div>
+                    <h2>Users Management</h2>
+                    <p>View and manage registered SG Games users.</p>
+                </div>
+                <button class="btn-refresh" id="btn-refresh-users"><i class="fas fa-sync-alt"></i> Refresh</button>
+            </div>
+            <div class="admin-card">
+                <div class="admin-card-header search-header">
+                    <h3><i class="fas fa-users"></i> All Users</h3>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="users-search" placeholder="Search users...">
+                    </div>
+                </div>
+                <div class="admin-card-body">
+                    <table class="admin-table" id="users-table">
+                        <thead>
+                            <tr>
+                                <th>Avatar</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Bio</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-tbody"></tbody>
+                    </table>
+                    <div class="empty-state" id="users-empty" style="display:none;">
+                        <i class="fas fa-user-slash"></i><p>No users found in Firestore.</p>
+                    </div>
+                    <div class="table-loading" id="users-loading">
+                        <i class="fas fa-spinner fa-spin"></i> Loading users...
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== COMMENTS ===== -->
+        <section class="admin-section" id="section-comments">
+            <div class="section-header">
+                <div>
+                    <h2>Comments Control</h2>
+                    <p>View and moderate user comments across all games.</p>
+                </div>
+                <button class="btn-danger-outline" id="btn-clear-all-comments"><i class="fas fa-trash"></i> Clear All</button>
+            </div>
+            <div class="admin-card">
+                <div class="admin-card-header search-header">
+                    <h3><i class="fas fa-comments"></i> All Comments</h3>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="comments-search" placeholder="Search comments...">
+                    </div>
+                </div>
+                <div class="admin-card-body">
+                    <div class="comments-list" id="comments-list"></div>
+                    <div class="empty-state" id="comments-empty" style="display:none;">
+                        <i class="fas fa-comment-slash"></i><p>No comments found.</p>
+                    </div>
+                    <div class="table-loading" id="comments-loading">
+                        <i class="fas fa-spinner fa-spin"></i> Loading comments...
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== NOTIFICATIONS ===== -->
+        <section class="admin-section" id="section-notifications">
+            <div class="section-header">
+                <h2>Send Notification</h2>
+                <p>Broadcast a notification to all users on the website.</p>
+            </div>
+            <div class="notif-send-grid">
+                <div class="admin-card">
+                    <div class="admin-card-header"><h3><i class="fas fa-paper-plane"></i> New Notification</h3></div>
+                    <div class="admin-card-body">
+                        <div class="form-group-admin">
+                            <label>Notification Type</label>
+                            <div class="notif-type-row">
+                                <button class="notif-type-btn active" data-type="event"><i class="fas fa-fire"></i> Event</button>
+                                <button class="notif-type-btn" data-type="patch"><i class="fas fa-wrench"></i> Patch</button>
+                                <button class="notif-type-btn" data-type="dlc"><i class="fas fa-star"></i> DLC</button>
+                                <button class="notif-type-btn" data-type="welcome"><i class="fas fa-hands"></i> Welcome</button>
+                            </div>
+                        </div>
+                        <div class="form-group-admin">
+                            <label>Title <span class="req">*</span></label>
+                            <input type="text" id="notif-title-input" placeholder="Notification title..." maxlength="80">
+                        </div>
+                        <div class="form-group-admin">
+                            <label>Description <span class="req">*</span></label>
+                            <textarea id="notif-desc-input" rows="3" placeholder="Notification description..." maxlength="200"></textarea>
+                        </div>
+                        <div class="form-group-admin">
+                            <label>Display Date</label>
+                            <input type="text" id="notif-date-input" placeholder="e.g. May 6, 2026" maxlength="30">
+                        </div>
+                        <button class="btn-send-notif" id="btn-send-notif">
+                            <i class="fas fa-bell"></i> Send to All Users
+                        </button>
+                    </div>
+                </div>
+
+                <div class="admin-card">
+                    <div class="admin-card-header notif-hist-header">
+                        <h3><i class="fas fa-history"></i> Sent Notifications</h3>
+                        <button class="btn-sm-danger" id="btn-clear-notifs"><i class="fas fa-trash"></i></button>
+                    </div>
+                    <div class="admin-card-body">
+                        <div class="notif-sent-list" id="notif-sent-list"></div>
+                        <div class="empty-state" id="notifs-sent-empty">
+                            <i class="fas fa-bell-slash"></i><p>No notifications sent yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SETTINGS ===== -->
+        <section class="admin-section" id="section-settings">
+            <div class="section-header">
+                <h2>Website Settings</h2>
+                <p>Control global website configuration and appearance.</p>
+            </div>
+            <div class="settings-grid">
+
+                <div class="admin-card">
+                    <div class="admin-card-header"><h3><i class="fas fa-globe"></i> General Settings</h3></div>
+                    <div class="admin-card-body">
+                        <div class="form-group-admin">
+                            <label>Site Name</label>
+                            <input type="text" id="setting-site-name" placeholder="SG Games" value="SG Games">
+                        </div>
+                        <div class="form-group-admin">
+                            <label>Site Tagline</label>
+                            <input type="text" id="setting-tagline" placeholder="Professional Gaming Studio" value="Professional Gaming Studio">
+                        </div>
+                        <div class="form-group-admin">
+                            <label>Discord Invite URL</label>
+                            <input type="url" id="setting-discord" placeholder="https://discord.gg/..." value="https://discord.gg/CZTMpndwvZ">
+                        </div>
+                        <div class="form-group-admin">
+                            <label>Twitter Handle</label>
+                            <input type="text" id="setting-twitter" placeholder="@SG_Games99" value="@SG_Games99">
+                        </div>
+                        <button class="btn-save-settings" id="btn-save-general"><i class="fas fa-save"></i> Save Changes</button>
+                    </div>
+                </div>
+
+                <div class="admin-card">
+                    <div class="admin-card-header"><h3><i class="fas fa-toggle-on"></i> Site Controls</h3></div>
+                    <div class="admin-card-body">
+                        <div class="toggle-row">
+                            <div class="toggle-info">
+                                <h4>Maintenance Mode</h4>
+                                <p>Show a maintenance message to all visitors</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="toggle-maintenance">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-row">
+                            <div class="toggle-info">
+                                <h4>Allow New Registrations</h4>
+                                <p>Allow users to sign up with Google</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="toggle-registrations" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-row">
+                            <div class="toggle-info">
+                                <h4>Comments Enabled</h4>
+                                <p>Allow users to post comments on games</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="toggle-comments" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-row">
+                            <div class="toggle-info">
+                                <h4>Game Store Visible</h4>
+                                <p>Make the game store publicly accessible</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="toggle-store" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <button class="btn-save-settings" id="btn-save-toggles" style="margin-top:1.5rem;"><i class="fas fa-save"></i> Save Controls</button>
+                    </div>
+                </div>
+
+                <div class="admin-card">
+                    <div class="admin-card-header"><h3><i class="fas fa-paint-brush"></i> Appearance</h3></div>
+                    <div class="admin-card-body">
+                        <div class="form-group-admin">
+                            <label>Announcement Banner</label>
+                            <input type="text" id="setting-banner" placeholder="e.g. New DLC coming July 15!">
+                        </div>
+                        <div class="form-group-admin">
+                            <label>Banner Color</label>
+                            <div class="color-row">
+                                <input type="color" id="setting-banner-color" value="#00d2ff">
+                                <span id="banner-color-val">#00d2ff</span>
+                            </div>
+                        </div>
+                        <div class="form-group-admin">
+                            <label>Hero Video URL</label>
+                            <input type="url" id="setting-hero-video" placeholder="https://...">
+                        </div>
+                        <button class="btn-save-settings" id="btn-save-appearance"><i class="fas fa-save"></i> Save Appearance</button>
+                    </div>
+                </div>
+
+                <div class="admin-card">
+                    <div class="admin-card-header"><h3><i class="fas fa-user-shield"></i> Admin Account</h3></div>
+                    <div class="admin-card-body">
+                        <div class="admin-account-info" id="admin-account-info"></div>
+                        <div class="form-group-admin" style="margin-top:1.2rem;">
+                            <label>Admin Emails (one per line)</label>
+                            <textarea id="setting-admin-emails" rows="3" placeholder="admin@example.com&#10;another@example.com"></textarea>
+                        </div>
+                        <button class="btn-save-settings" id="btn-save-admins"><i class="fas fa-save"></i> Save Admin List</button>
+                        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.07);margin:1.4rem 0;">
+                        <div class="form-group-admin">
+                            <label>New Admin Password</label>
+                            <input type="password" id="setting-new-pass" placeholder="Enter new password...">
+                        </div>
+                        <div class="form-group-admin">
+                            <label>Confirm New Password</label>
+                            <input type="password" id="setting-confirm-pass" placeholder="Repeat new password...">
+                        </div>
+                        <button class="btn-save-settings" id="btn-save-pass" style="background:linear-gradient(135deg,#ff416c,#ff4b2b);"><i class="fas fa-key"></i> Change Password</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- ===== GAME MODAL ===== -->
+<div class="modal-overlay" id="game-modal-overlay">
+    <div class="admin-modal admin-modal-lg">
+        <div class="modal-header">
+            <h3 id="game-modal-title"><i class="fas fa-gamepad"></i> Add Game</h3>
+            <button class="modal-close" id="game-modal-close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+
+            <!-- SECTION: Basic Info -->
+            <div class="form-section">
+                <div class="form-section-title"><i class="fas fa-info-circle"></i> Basic Info</div>
+                <div class="modal-form-grid">
+                    <div class="form-group-admin full">
+                        <label>Game Logo URL <span class="req">*</span></label>
+                        <input type="url" id="gm-logo" placeholder="https://... (logo image URL)">
+                    </div>
+                    <div class="form-group-admin full">
+                        <label>Game Title <span class="req">*</span></label>
+                        <input type="text" id="gm-title" placeholder="Game name...">
+                    </div>
+                    <div class="form-group-admin full">
+                        <label>Game Description</label>
+                        <textarea id="gm-desc" rows="3" placeholder="Short game description..."></textarea>
+                    </div>
+                    <div class="form-group-admin">
+                        <label>Release Date</label>
+                        <input type="text" id="gm-date" placeholder="e.g. Jan 2025">
+                    </div>
+                    <div class="form-group-admin">
+                        <label>Status</label>
+                        <select id="gm-status">
+                            <option value="active">Active</option>
+                            <option value="coming-soon">Coming Soon</option>
+                            <option value="beta">Beta</option>
+                            <option value="discontinued">Discontinued</option>
+                        </select>
+                    </div>
+                    <div class="form-group-admin">
+                        <label>Game Price (₹ / Free)</label>
+                        <input type="text" id="gm-price" placeholder="e.g. Free / ₹499">
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: Tags -->
+            <div class="form-section">
+                <div class="form-section-title"><i class="fas fa-tags"></i> Game Tags</div>
+                <div class="form-group-admin">
+                    <label>Select Tags</label>
+                    <div class="checkbox-group">
+                        <label class="check-chip"><input type="checkbox" name="gm-tag" value="Offline"> Offline</label>
+                        <label class="check-chip"><input type="checkbox" name="gm-tag" value="Multiplayer"> Multiplayer</label>
+                        <label class="check-chip"><input type="checkbox" name="gm-tag" value="Online"> Online</label>
+                        <label class="check-chip"><input type="checkbox" name="gm-tag" value="Co-op"> Co-op</label>
+                        <label class="check-chip"><input type="checkbox" name="gm-tag" value="Singleplayer"> Singleplayer</label>
+                        <label class="check-chip"><input type="checkbox" name="gm-tag" value="Open World"> Open World</label>
+                        <label class="check-chip"><input type="checkbox" name="gm-tag" value="PvP"> PvP</label>
+                        <label class="check-chip"><input type="checkbox" name="gm-tag" value="Free to Play"> Free to Play</label>
+                        <label class="check-chip"><input type="checkbox" name="gm-tag" value="Early Access"> Early Access</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: Genre -->
+            <div class="form-section">
+                <div class="form-section-title"><i class="fas fa-layer-group"></i> Genre Tags</div>
+                <div class="form-group-admin">
+                    <label>Select Genres</label>
+                    <div class="checkbox-group">
+                        <label class="check-chip"><input type="checkbox" name="gm-genre" value="Action RPG"> Action RPG</label>
+                        <label class="check-chip"><input type="checkbox" name="gm-genre" value="FPS Shooter"> FPS Shooter</label>
+                        <label class="check-chip"><input type="checkbox" name="gm-genre" value="Battle Royale"> Battle Royale</label>
+                        <label class="check-chip"><input type="checkbox" name="gm-genre" value="Strategy"> Strategy</label>
+                        <label class="check-chip"><input type="checkbox" name="gm-genre" value="Survival"> Survival</label>
+                        <label class="check-chip"><input type="checkbox" name="gm-genre" value="Adventure"> Adventure</label>
+                        <label class="check-chip"><input type="checkbox" name="gm-genre" value="Racing"> Racing</label>
+                        <label class="check-chip"><input type="checkbox" name="gm-genre" value="Sports"> Sports</label>
+                        <label class="check-chip"><input type="checkbox" name="gm-genre" value="Puzzle"> Puzzle</label>
+                        <label class="check-chip"><input type="checkbox" name="gm-genre" value="Horror"> Horror</label>
+                        <label class="check-chip"><input type="checkbox" name="gm-genre" value="MMORPG"> MMORPG</label>
+                        <label class="check-chip"><input type="checkbox" name="gm-genre" value="Simulation"> Simulation</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: Platforms -->
+            <div class="form-section">
+                <div class="form-section-title"><i class="fas fa-desktop"></i> Supported Platforms</div>
+                <div class="form-group-admin">
+                    <div class="checkbox-group">
+                        <label class="check-chip platform-chip"><input type="checkbox" name="gm-platform" value="PC"> <i class="fas fa-desktop"></i> PC</label>
+                        <label class="check-chip platform-chip"><input type="checkbox" name="gm-platform" value="Mobile"> <i class="fas fa-mobile-alt"></i> Mobile</label>
+                        <label class="check-chip platform-chip"><input type="checkbox" name="gm-platform" value="PS5"> <i class="fab fa-playstation"></i> PS5</label>
+                        <label class="check-chip platform-chip"><input type="checkbox" name="gm-platform" value="Xbox"> <i class="fab fa-xbox"></i> Xbox</label>
+                        <label class="check-chip platform-chip"><input type="checkbox" name="gm-platform" value="Nintendo Switch"> <i class="fas fa-gamepad"></i> Nintendo Switch</label>
+                        <label class="check-chip platform-chip"><input type="checkbox" name="gm-platform" value="PS4"> <i class="fab fa-playstation"></i> PS4</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: Media -->
+            <div class="form-section">
+                <div class="form-section-title"><i class="fas fa-photo-video"></i> Media</div>
+                <div class="modal-form-grid">
+                    <div class="form-group-admin full">
+                        <label>Video Trailer (YouTube URL)</label>
+                        <input type="url" id="gm-trailer" placeholder="https://www.youtube.com/watch?v=...">
+                    </div>
+                    <div class="form-group-admin full">
+                        <label>Game Cover Image URL <span class="req">*</span></label>
+                        <input type="url" id="gm-cover" placeholder="https://... (main cover image)">
+                    </div>
+                </div>
+                <div class="form-group-admin">
+                    <label>Game Screenshots / Gallery (up to 5 URLs)</label>
+                    <div id="gm-images-list" class="dynamic-list">
+                        <div class="dynamic-item">
+                            <input type="url" class="gm-img-url" placeholder="Image URL 1...">
+                            <button type="button" class="btn-remove-dynamic"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add-dynamic" id="btn-add-image"><i class="fas fa-plus"></i> Add Image URL</button>
+                </div>
+            </div>
+
+            <!-- SECTION: Bundles -->
+            <div class="form-section">
+                <div class="form-section-title"><i class="fas fa-box-open"></i> Game Bundles</div>
+                <div id="gm-bundles-list" class="bundles-list">
+                    <!-- bundles added dynamically -->
+                </div>
+                <button type="button" class="btn-add-dynamic" id="btn-add-bundle"><i class="fas fa-plus"></i> Add Bundle</button>
+            </div>
+
+            <!-- SECTION: Story -->
+            <div class="form-section">
+                <div class="form-section-title"><i class="fas fa-book-open"></i> Game Story</div>
+                <div class="form-group-admin">
+                    <textarea id="gm-story" rows="5" placeholder="Write the game's story / lore..."></textarea>
+                </div>
+            </div>
+
+            <!-- SECTION: Events & Announcements -->
+            <div class="form-section">
+                <div class="form-section-title"><i class="fas fa-bullhorn"></i> Events & Announcements</div>
+                <div id="gm-events-list" class="dynamic-list">
+                    <div class="dynamic-item event-item">
+                        <div class="event-inputs">
+                            <input type="text" class="gm-event-title" placeholder="Event/Announcement title...">
+                            <textarea class="gm-event-desc" rows="2" placeholder="Event description..."></textarea>
+                        </div>
+                        <button type="button" class="btn-remove-dynamic"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <button type="button" class="btn-add-dynamic" id="btn-add-event"><i class="fas fa-plus"></i> Add Event</button>
+            </div>
+
+            <!-- SECTION: System Requirements -->
+            <div class="form-section">
+                <div class="form-section-title"><i class="fas fa-microchip"></i> System Requirements</div>
+                <div class="sysreq-grid">
+                    <div class="sysreq-col">
+                        <div class="sysreq-head">Minimum</div>
+                        <div class="form-group-admin">
+                            <label>OS</label>
+                            <input type="text" id="sysreq-min-os" placeholder="e.g. Windows 10 64-bit">
+                        </div>
+                        <div class="form-group-admin">
+                            <label>CPU</label>
+                            <input type="text" id="sysreq-min-cpu" placeholder="e.g. Intel i5-8400">
+                        </div>
+                        <div class="form-group-admin">
+                            <label>RAM</label>
+                            <input type="text" id="sysreq-min-ram" placeholder="e.g. 8 GB">
+                        </div>
+                        <div class="form-group-admin">
+                            <label>GPU</label>
+                            <input type="text" id="sysreq-min-gpu" placeholder="e.g. GTX 1060">
+                        </div>
+                        <div class="form-group-admin">
+                            <label>Storage</label>
+                            <input type="text" id="sysreq-min-storage" placeholder="e.g. 50 GB SSD">
+                        </div>
+                    </div>
+                    <div class="sysreq-col">
+                        <div class="sysreq-head recommended">Recommended</div>
+                        <div class="form-group-admin">
+                            <label>OS</label>
+                            <input type="text" id="sysreq-rec-os" placeholder="e.g. Windows 11 64-bit">
+                        </div>
+                        <div class="form-group-admin">
+                            <label>CPU</label>
+                            <input type="text" id="sysreq-rec-cpu" placeholder="e.g. Intel i7-10700">
+                        </div>
+                        <div class="form-group-admin">
+                            <label>RAM</label>
+                            <input type="text" id="sysreq-rec-ram" placeholder="e.g. 16 GB">
+                        </div>
+                        <div class="form-group-admin">
+                            <label>GPU</label>
+                            <input type="text" id="sysreq-rec-gpu" placeholder="e.g. RTX 3070">
+                        </div>
+                        <div class="form-group-admin">
+                            <label>Storage</label>
+                            <input type="text" id="sysreq-rec-storage" placeholder="e.g. 50 GB NVMe SSD">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="modal-footer">
+            <button class="btn-modal-cancel" id="game-modal-cancel">Cancel</button>
+            <button class="btn-modal-save" id="game-modal-save"><i class="fas fa-save"></i> Save Game</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== HOME GAME MODAL ===== -->
+<div class="modal-overlay" id="hg-modal-overlay">
+    <div class="admin-modal" style="max-width:520px;">
+        <div class="modal-header">
+            <h3 id="hg-modal-title"><i class="fas fa-home"></i> Add Home Game Card</h3>
+            <button class="modal-close" id="hg-modal-close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group-admin">
+                <label>Game Title <span class="req">*</span></label>
+                <input type="text" id="hg-title" placeholder="Game title...">
+            </div>
+            <div class="form-group-admin">
+                <label>Short Description</label>
+                <textarea id="hg-desc" rows="3" placeholder="Brief description shown on the card..."></textarea>
+            </div>
+            <div class="form-group-admin">
+                <label>Cover Image URL <span class="req">*</span></label>
+                <input type="url" id="hg-cover" placeholder="https://... (card cover image)">
+            </div>
+            <div class="form-group-admin">
+                <label>Price / Label</label>
+                <input type="text" id="hg-price" placeholder="e.g. $19.99 or Free to Play">
+            </div>
+            <div class="form-group-admin">
+                <label>Badge Label</label>
+                <select id="hg-badge">
+                    <option value="">None</option>
+                    <option value="New">New</option>
+                    <option value="Hot">Hot</option>
+                    <option value="Free">Free</option>
+                    <option value="Soon">Soon</option>
+                    <option value="Beta">Beta</option>
+                </select>
+            </div>
+            <div class="form-group-admin">
+                <label>Link URL</label>
+                <input type="text" id="hg-link" placeholder="e.g. game-sell.html or game-detail.html?id=...">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-modal-cancel" id="hg-modal-cancel">Cancel</button>
+            <button class="btn-modal-save" id="hg-modal-save"><i class="fas fa-save"></i> Save Card</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== CONFIRM MODAL ===== -->
+<div class="modal-overlay" id="confirm-modal-overlay">
+    <div class="admin-modal confirm-modal">
+        <div class="modal-header">
+            <h3><i class="fas fa-exclamation-triangle"></i> Confirm Action</h3>
+            <button class="modal-close" id="confirm-modal-close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <p id="confirm-modal-msg">Are you sure?</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-modal-cancel" id="confirm-modal-cancel">Cancel</button>
+            <button class="btn-modal-danger" id="confirm-modal-ok"><i class="fas fa-trash"></i> Delete</button>
+        </div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="admin-toast" id="admin-toast"></div>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

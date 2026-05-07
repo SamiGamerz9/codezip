@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile — SG Games</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+    <div class="nav-container">
+        <span class="logo">SG Games</span>
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="game-store.html">Games</a></li>
+            <li><a href="index.html#community">Community</a></li>
+            <li><a href="#" class="nav-sgcraft">SGCraft</a></li>
+            <li><a href="about-us.html">About Us</a></li>
+            <li><a href="javascript:void(0)" id="support-trigger">Support</a></li>
+            <li id="nav-auth-item"><a href="login.html" class="nav-login-btn"><i class="fas fa-user"></i> Login</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Support Sidebar -->
+<div id="support-sidebar" class="gs-sidebar">
+    <a href="javascript:void(0)" class="gs-closebtn" id="close-sidebar">&times;</a>
+    <div class="gs-sidebar-content">
+        <a href="support.html"><i class="fas fa-headset"></i> Support</a>
+        <a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+        <a href="privacy-policy.html"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+        <a href="work-with-us.html"><i class="fas fa-handshake"></i> Work With Us</a>
+        <a href="report-bug.html"><i class="fas fa-bug"></i> Report Bug / Feedback</a>
+    </div>
+</div>
+<div id="support-overlay" class="gs-sidebar-overlay"></div>
+
+<!-- ===== NOT LOGGED IN ===== -->
+<div class="not-loggedin-screen" id="not-loggedin-screen" style="display:none;">
+    <div class="nli-box">
+        <div class="nli-icon"><i class="fas fa-user-lock"></i></div>
+        <h2>You're not logged in</h2>
+        <p>Please sign in to view your profile, account details and notifications.</p>
+        <a href="login.html" class="btn-goto-login"><i class="fas fa-sign-in-alt"></i> Sign In</a>
+    </div>
+</div>
+
+<!-- ===== PUBLIC PROFILE VIEW ===== -->
+<div class="public-profile-page" id="public-profile-page" style="display:none;">
+    <div class="profile-hero">
+        <div class="profile-hero-bg"></div>
+        <div class="profile-hero-overlay"></div>
+        <div class="profile-hero-content">
+            <div class="profile-avatar-wrap">
+                <div class="profile-avatar" id="pub-avatar"></div>
+                <div class="profile-status-dot"></div>
+            </div>
+            <div class="profile-hero-info">
+                <h1 id="pub-display-name">Player</h1>
+                <p id="pub-bio-hero" class="profile-bio-text"></p>
+                <div class="profile-badges">
+                    <span class="pbadge verified"><i class="fas fa-check-circle"></i> Verified</span>
+                    <span class="pbadge member"><i class="fas fa-gamepad"></i> SG Member</span>
+                </div>
+                <div class="pub-back-btn-wrap">
+                    <a href="javascript:history.back()" class="pub-back-btn"><i class="fas fa-arrow-left"></i> Go Back</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="profile-content">
+        <div class="container">
+            <div class="pub-profile-card">
+                <div class="card-header"><h3><i class="fas fa-user"></i> About This Player</h3></div>
+                <div class="card-body">
+                    <div class="detail-avatar-row">
+                        <div class="detail-avatar" id="pub-detail-avatar"></div>
+                        <div>
+                            <div class="detail-name" id="pub-detail-name">—</div>
+                            <div class="detail-email" style="color:var(--muted);font-size:0.8rem;">SG Games Member</div>
+                        </div>
+                    </div>
+                    <p id="pub-bio-body" class="pub-bio-body" style="display:none;"></p>
+                    <div class="detail-rows">
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-shield-alt"></i> Account Status</span>
+                            <span class="detail-value" style="color:#2ed573;">Active</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label"><i class="fas fa-gamepad"></i> Community</span>
+                            <span class="detail-value">SG Member</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== PROFILE PAGE ===== -->
+<div class="profile-page" id="profile-page" style="display:none;">
+
+    <!-- Profile Hero -->
+    <div class="profile-hero">
+        <div class="profile-hero-bg"></div>
+        <div class="profile-hero-overlay"></div>
+        <div class="profile-hero-content">
+            <div class="profile-avatar-wrap">
+                <div class="profile-avatar" id="profile-avatar-img"></div>
+                <div class="profile-status-dot"></div>
+                <button class="avatar-change-btn" id="avatar-change-btn" title="Change Avatar">
+                    <i class="fas fa-camera"></i>
+                </button>
+            </div>
+            <div class="profile-hero-info">
+                <div class="profile-name-row">
+                    <h1 id="profile-display-name">Player</h1>
+                    <button class="edit-profile-btn" id="edit-profile-btn"><i class="fas fa-pen"></i> Edit Profile</button>
+                </div>
+                <p id="profile-email-hero"></p>
+                <p id="profile-bio-display" class="profile-bio-text"></p>
+                <div class="profile-badges">
+                    <span class="pbadge verified"><i class="fas fa-check-circle"></i> Verified</span>
+                    <span class="pbadge member"><i class="fas fa-gamepad"></i> SG Member</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="profile-tabs-bar">
+        <div class="container">
+            <div class="profile-tabs">
+                <button class="tab-btn active" data-tab="account"><i class="fas fa-user-cog"></i> Account</button>
+                <button class="tab-btn" data-tab="notifications"><i class="fas fa-bell"></i> Notifications <span class="notif-badge" id="notif-badge">3</span></button>
+                <button class="tab-btn" data-tab="activity"><i class="fas fa-chart-line"></i> Activity</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-content">
+        <div class="container">
+
+            <!-- ===== ACCOUNT TAB ===== -->
+            <div class="tab-panel active" id="tab-account">
+                <div class="account-grid">
+
+                    <!-- Profile Details Card -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-id-card"></i> Profile Details</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="detail-avatar-row">
+                                <div class="detail-avatar" id="detail-avatar"></div>
+                                <div>
+                                    <div class="detail-name" id="detail-name">—</div>
+                                    <div class="detail-email" id="detail-email">—</div>
+                                </div>
+                            </div>
+                            <div class="detail-rows">
+                                <div class="detail-row">
+                                    <span class="detail-label"><i class="fas fa-user"></i> Display Name</span>
+                                    <span class="detail-value" id="dname">—</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label"><i class="fas fa-envelope"></i> Email</span>
+                                    <span class="detail-value" id="demail">—</span>
+                                </div>
+                                <div class="detail-row" id="bio-row" style="display:none;">
+                                    <span class="detail-label"><i class="fas fa-align-left"></i> Bio</span>
+                                    <span class="detail-value bio-value" id="dbio">—</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label"><i class="fas fa-sign-in-alt"></i> Sign-in Method</span>
+                                    <span class="detail-value"><i class="fab fa-google" style="color:#ea4335"></i> Google</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label"><i class="fas fa-calendar-alt"></i> Member Since</span>
+                                    <span class="detail-value" id="dmember-since">—</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label"><i class="fas fa-clock"></i> Last Login</span>
+                                    <span class="detail-value" id="dlast-login">—</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Account Actions Card -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-cog"></i> Account Settings</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="action-list">
+                                <a href="game-store.html" class="action-item">
+                                    <div class="action-icon"><i class="fas fa-gamepad"></i></div>
+                                    <div class="action-info">
+                                        <span class="action-title">Browse Games</span>
+                                        <span class="action-desc">Explore the SG Games store</span>
+                                    </div>
+                                    <i class="fas fa-arrow-right action-arrow"></i>
+                                </a>
+                                <a href="support.html" class="action-item">
+                                    <div class="action-icon"><i class="fas fa-headset"></i></div>
+                                    <div class="action-info">
+                                        <span class="action-title">Support</span>
+                                        <span class="action-desc">Get help from our team</span>
+                                    </div>
+                                    <i class="fas fa-arrow-right action-arrow"></i>
+                                </a>
+                                <a href="contact.html" class="action-item">
+                                    <div class="action-icon"><i class="fas fa-envelope"></i></div>
+                                    <div class="action-info">
+                                        <span class="action-title">Contact Us</span>
+                                        <span class="action-desc">Send us a message</span>
+                                    </div>
+                                    <i class="fas fa-arrow-right action-arrow"></i>
+                                </a>
+                                <a href="https://discord.gg/CZTMpndwvZ" target="_blank" class="action-item">
+                                    <div class="action-icon" style="background:rgba(88,101,242,0.15);color:#5865f2"><i class="fab fa-discord"></i></div>
+                                    <div class="action-info">
+                                        <span class="action-title">Join Community</span>
+                                        <span class="action-desc">Connect on Discord</span>
+                                    </div>
+                                    <i class="fas fa-arrow-right action-arrow"></i>
+                                </a>
+                            </div>
+                            <button class="btn-signout-profile" id="btn-signout-profile">
+                                <i class="fas fa-sign-out-alt"></i> Sign Out
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ===== NOTIFICATIONS TAB ===== -->
+            <div class="tab-panel" id="tab-notifications">
+                <div class="notif-header-row">
+                    <h3>Notifications</h3>
+                    <button class="btn-mark-all" id="btn-mark-all">Mark all as read</button>
+                </div>
+                <div class="notif-list" id="notif-list">
+                    <div class="notif-item unread" data-id="1">
+                        <div class="notif-icon event"><i class="fas fa-fire"></i></div>
+                        <div class="notif-body">
+                            <div class="notif-title">Season of Shadows is LIVE!</div>
+                            <div class="notif-desc">Earn exclusive rewards in the limited-time event. New dungeons, boss raids, and legendary loot await.</div>
+                            <div class="notif-time"><i class="fas fa-clock"></i> May 1, 2026</div>
+                        </div>
+                        <button class="notif-dismiss" data-id="1"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div class="notif-item unread" data-id="2">
+                        <div class="notif-icon patch"><i class="fas fa-wrench"></i></div>
+                        <div class="notif-body">
+                            <div class="notif-title">Patch 2.4 — Balance Update Released</div>
+                            <div class="notif-desc">Combat rebalancing, new weapon sets, multiplayer improvements, and 200+ bug fixes.</div>
+                            <div class="notif-time"><i class="fas fa-clock"></i> Apr 28, 2026</div>
+                        </div>
+                        <button class="notif-dismiss" data-id="2"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div class="notif-item unread" data-id="3">
+                        <div class="notif-icon dlc"><i class="fas fa-star"></i></div>
+                        <div class="notif-body">
+                            <div class="notif-title">DLC 2: Void Ascendant — Coming July 15</div>
+                            <div class="notif-desc">A brand new chapter arrives. Pre-save now to get 10% discount and exclusive early items.</div>
+                            <div class="notif-time"><i class="fas fa-clock"></i> Apr 20, 2026</div>
+                        </div>
+                        <button class="notif-dismiss" data-id="3"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div class="notif-item" data-id="4">
+                        <div class="notif-icon welcome"><i class="fas fa-hands"></i></div>
+                        <div class="notif-body">
+                            <div class="notif-title">Welcome to SG Games!</div>
+                            <div class="notif-desc">Thanks for joining. Explore our games, join the community, and stay updated on new releases.</div>
+                            <div class="notif-time"><i class="fas fa-clock"></i> Today</div>
+                        </div>
+                        <button class="notif-dismiss" data-id="4"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="notif-empty" id="notif-empty" style="display:none;">
+                    <i class="fas fa-bell-slash"></i>
+                    <p>No notifications</p>
+                </div>
+            </div>
+
+            <!-- ===== ACTIVITY TAB ===== -->
+            <div class="tab-panel" id="tab-activity">
+                <div class="activity-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-gamepad"></i></div>
+                        <div class="stat-val">0</div>
+                        <div class="stat-label">Games Played</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-comment"></i></div>
+                        <div class="stat-val" id="stat-comments">0</div>
+                        <div class="stat-label">Comments Posted</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                        <div class="stat-val">0</div>
+                        <div class="stat-label">Achievements</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-star"></i></div>
+                        <div class="stat-val">0</div>
+                        <div class="stat-label">Reviews Written</div>
+                    </div>
+                </div>
+                <div class="activity-placeholder">
+                    <i class="fas fa-chart-line"></i>
+                    <p>Your activity will appear here as you play games and engage with the community.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ===== EDIT PROFILE MODAL ===== -->
+<div class="edit-modal-overlay" id="edit-modal-overlay">
+    <div class="edit-modal">
+        <div class="edit-modal-header">
+            <h3><i class="fas fa-pen"></i> Edit Profile</h3>
+            <button class="edit-modal-close" id="edit-modal-close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="edit-modal-body">
+            <!-- Avatar Preview -->
+            <div class="modal-avatar-section">
+                <div class="modal-avatar-preview" id="modal-avatar-preview"></div>
+                <div class="modal-avatar-actions">
+                    <label class="upload-avatar-btn" for="avatar-file-input">
+                        <i class="fas fa-upload"></i> Upload Photo
+                    </label>
+                    <input type="file" id="avatar-file-input" accept="image/*" style="display:none;">
+                    <button class="remove-avatar-btn" id="remove-avatar-btn">
+                        <i class="fas fa-trash"></i> Remove
+                    </button>
+                </div>
+                <p class="avatar-hint">JPG, PNG, GIF up to 2MB</p>
+            </div>
+
+            <!-- Display Name -->
+            <div class="modal-field">
+                <label for="edit-display-name"><i class="fas fa-user"></i> Display Name</label>
+                <input type="text" id="edit-display-name" placeholder="Enter your display name" maxlength="30">
+                <span class="char-count" id="name-char-count">0/30</span>
+            </div>
+
+            <!-- Bio -->
+            <div class="modal-field">
+                <label for="edit-bio"><i class="fas fa-align-left"></i> Bio</label>
+                <textarea id="edit-bio" placeholder="Write something about yourself..." maxlength="150" rows="3"></textarea>
+                <span class="char-count" id="bio-char-count">0/150</span>
+            </div>
+        </div>
+        <div class="edit-modal-footer">
+            <button class="btn-cancel-edit" id="btn-cancel-edit">Cancel</button>
+            <button class="btn-save-edit" id="btn-save-edit"><i class="fas fa-check"></i> Save Changes</button>
+        </div>
+    </div>
+</div>
+
+<!-- Hidden avatar file input for hero button -->
+<input type="file" id="hero-avatar-file-input" accept="image/*" style="display:none;">
+
+<!-- Toast -->
+<div class="profile-toast" id="profile-toast"></div>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="navbar-auth.js"></script>
+<script src="profile.js"></script>
+</body>
+</html>

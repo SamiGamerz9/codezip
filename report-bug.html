@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Bug / Feedback — SG Games</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+    <link rel="stylesheet" href="report-bug.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">SG Games</a>
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="game-store.html">Games</a></li>
+            <li><a href="index.html#community">Community</a></li>
+            <li><a href="#" class="nav-sgcraft">SGCraft</a></li>
+            <li><a href="about-us.html">About Us</a></li>
+            <li><a href="javascript:void(0)" id="support-trigger" class="active">Support</a></li>
+            <li id="nav-auth-item"><a href="login.html" class="nav-login-btn"><i class="fas fa-user"></i> Login</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Support Sidebar -->
+<div id="support-sidebar" class="gs-sidebar">
+    <a href="javascript:void(0)" class="gs-closebtn" id="close-sidebar">&times;</a>
+    <div class="gs-sidebar-content">
+        <a href="support.html"><i class="fas fa-headset"></i> Support</a>
+        <a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+        <a href="privacy-policy.html"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+        <a href="work-with-us.html"><i class="fas fa-handshake"></i> Work With Us</a>
+        <a href="report-bug.html" class="active"><i class="fas fa-bug"></i> Report Bug / Feedback</a>
+    </div>
+</div>
+<div id="support-overlay" class="gs-sidebar-overlay"></div>
+
+<!-- ===== HERO ===== -->
+<section class="rb-hero">
+    <div class="rb-hero-bg"></div>
+    <div class="rb-hero-overlay"></div>
+    <div class="rb-hero-content">
+        <div class="rb-hero-icon"><i class="fas fa-bug"></i></div>
+        <h1>Report Bug / Feedback</h1>
+        <p>Found a bug or have a suggestion? Let us know — your feedback helps us improve SG Games.</p>
+    </div>
+</section>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="rb-container">
+
+    <!-- Type selector -->
+    <div class="rb-type-selector">
+        <button class="rb-type-btn active" data-type="bug" onclick="setType('bug', this)">
+            <i class="fas fa-bug"></i> Report a Bug
+        </button>
+        <button class="rb-type-btn" data-type="feedback" onclick="setType('feedback', this)">
+            <i class="fas fa-lightbulb"></i> Send Feedback
+        </button>
+        <button class="rb-type-btn" data-type="suggestion" onclick="setType('suggestion', this)">
+            <i class="fas fa-star"></i> Feature Request
+        </button>
+    </div>
+
+    <!-- Form -->
+    <div class="rb-form-card" id="rb-form-card">
+        <div class="rb-form-header" id="rb-form-header">
+            <i class="fas fa-bug"></i>
+            <span id="rb-form-title">Bug Report</span>
+        </div>
+
+        <div class="rb-form-body">
+            <div class="rb-field">
+                <label>Your Name <span class="rb-optional">(optional)</span></label>
+                <div class="rb-input-wrap">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="rb-name" placeholder="Your name or username...">
+                </div>
+            </div>
+
+            <div class="rb-field">
+                <label>Email <span class="rb-optional">(optional — for follow-up)</span></label>
+                <div class="rb-input-wrap">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="rb-email" placeholder="your@email.com">
+                </div>
+            </div>
+
+            <div class="rb-field" id="rb-field-page">
+                <label>Page / Game Affected <span class="rb-req">*</span></label>
+                <div class="rb-input-wrap">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <input type="text" id="rb-page" placeholder="e.g. Game Store, Shadow Realm page...">
+                </div>
+            </div>
+
+            <div class="rb-field">
+                <label id="rb-desc-label">Describe the Bug <span class="rb-req">*</span></label>
+                <textarea id="rb-desc" rows="5" placeholder="Please describe what happened, what you expected, and the steps to reproduce the bug..."></textarea>
+            </div>
+
+            <div class="rb-field" id="rb-field-priority">
+                <label>Priority Level</label>
+                <div class="rb-priority-row">
+                    <label class="rb-priority-chip">
+                        <input type="radio" name="rb-priority" value="low" checked>
+                        <span><i class="fas fa-arrow-down"></i> Low</span>
+                    </label>
+                    <label class="rb-priority-chip">
+                        <input type="radio" name="rb-priority" value="medium">
+                        <span><i class="fas fa-minus"></i> Medium</span>
+                    </label>
+                    <label class="rb-priority-chip">
+                        <input type="radio" name="rb-priority" value="high">
+                        <span><i class="fas fa-arrow-up"></i> High</span>
+                    </label>
+                    <label class="rb-priority-chip">
+                        <input type="radio" name="rb-priority" value="critical">
+                        <span><i class="fas fa-exclamation-triangle"></i> Critical</span>
+                    </label>
+                </div>
+            </div>
+
+            <button class="rb-submit-btn" id="rb-submit-btn" onclick="submitReport()">
+                <i class="fas fa-paper-plane"></i> Submit Report
+            </button>
+        </div>
+    </div>
+
+    <!-- Success State -->
+    <div class="rb-success" id="rb-success" style="display:none;">
+        <div class="rb-success-icon"><i class="fas fa-check-circle"></i></div>
+        <h2>Thank You!</h2>
+        <p id="rb-success-msg">Your bug report has been submitted. Our team will look into it shortly.</p>
+        <button class="rb-submit-btn" onclick="resetForm()" style="max-width:240px;margin:0 auto;">
+            <i class="fas fa-plus"></i> Submit Another
+        </button>
+    </div>
+
+    <!-- Direct Contact Section -->
+    <div class="rb-direct-section">
+        <h2>Report Directly to Our Team</h2>
+        <p>Prefer to reach us directly? Use any of the channels below for faster responses.</p>
+        <div class="rb-channels">
+            <a href="https://discord.gg/CZTMpndwvZ" target="_blank" class="rb-channel discord">
+                <i class="fab fa-discord"></i>
+                <div>
+                    <h3>Discord</h3>
+                    <p>Post in #bug-reports — fastest response</p>
+                </div>
+            </a>
+            <a href="https://x.com/SG_Games99" target="_blank" class="rb-channel twitter">
+                <i class="fab fa-twitter"></i>
+                <div>
+                    <h3>Twitter / X</h3>
+                    <p>DM @SG_Games99 with your report</p>
+                </div>
+            </a>
+            <a href="contact.html" class="rb-channel contact">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <h3>Contact Page</h3>
+                    <p>Detailed inquiries and reports</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+</div>
+
+<!-- Toast -->
+<div class="rb-toast" id="rb-toast"></div>
+
+<!-- Social Bar -->
+<div class="pre-footer-social">
+    <a href="https://x.com/SG_Games99" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+    <a href="https://discord.gg/CZTMpndwvZ" target="_blank" title="Discord"><i class="fab fa-discord"></i></a>
+    <a href="https://www.instagram.com/sg_games99?igsh=MTRvYmsyeGx0Z2lwYQ==" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.youtube.com/@SG_Games99/" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-left">&copy; 2021 - 2026 SG Games &mdash; All Rights Reserved</div>
+        <div class="footer-right">
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="#">Terms</a>
+        </div>
+    </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="navbar-auth.js"></script>
+<script>
+let currentType = 'bug';
+
+function setType(type, btn) {
+    currentType = type;
+    document.querySelectorAll('.rb-type-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const header = document.getElementById('rb-form-header');
+    const title = document.getElementById('rb-form-title');
+    const descLabel = document.getElementById('rb-desc-label');
+    const desc = document.getElementById('rb-desc');
+    const priorityField = document.getElementById('rb-field-priority');
+    const pageField = document.getElementById('rb-field-page');
+
+    if (type === 'bug') {
+        header.className = 'rb-form-header';
+        header.innerHTML = '<i class="fas fa-bug"></i><span>Bug Report</span>';
+        descLabel.innerHTML = 'Describe the Bug <span class="rb-req">*</span>';
+        desc.placeholder = 'What happened? What did you expect? Steps to reproduce...';
+        priorityField.style.display = '';
+        pageField.style.display = '';
+    } else if (type === 'feedback') {
+        header.className = 'rb-form-header feedback';
+        header.innerHTML = '<i class="fas fa-lightbulb"></i><span>Send Feedback</span>';
+        descLabel.innerHTML = 'Your Feedback <span class="rb-req">*</span>';
+        desc.placeholder = 'Share your thoughts about SG Games — what you love, what could be improved...';
+        priorityField.style.display = 'none';
+        pageField.style.display = 'none';
+    } else if (type === 'suggestion') {
+        header.className = 'rb-form-header suggestion';
+        header.innerHTML = '<i class="fas fa-star"></i><span>Feature Request</span>';
+        descLabel.innerHTML = 'Describe Your Feature Request <span class="rb-req">*</span>';
+        desc.placeholder = 'What feature would you like to see in SG Games? Why would it be useful?';
+        priorityField.style.display = 'none';
+        pageField.style.display = 'none';
+    }
+}
+
+function submitReport() {
+    const desc = document.getElementById('rb-desc').value.trim();
+    const page = document.getElementById('rb-page').value.trim();
+
+    if (!desc) {
+        showToast('Please fill in the description field.', true);
+        return;
+    }
+    if (currentType === 'bug' && !page) {
+        showToast('Please specify the page or game affected.', true);
+        return;
+    }
+
+    const btn = document.getElementById('rb-submit-btn');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+    btn.disabled = true;
+
+    const report = {
+        type: currentType,
+        name: document.getElementById('rb-name').value.trim() || 'Anonymous',
+        email: document.getElementById('rb-email').value.trim(),
+        page: page,
+        desc: desc,
+        priority: (document.querySelector('input[name="rb-priority"]:checked') || {}).value || 'low',
+        timestamp: new Date().toISOString(),
+        userAgent: navigator.userAgent
+    };
+
+    try {
+        const existing = JSON.parse(localStorage.getItem('sg_bug_reports') || '[]');
+        existing.push(report);
+        localStorage.setItem('sg_bug_reports', JSON.stringify(existing));
+    } catch(e) {}
+
+    try {
+        if (typeof firebase !== 'undefined') {
+            const app = firebase.app();
+            if (app.options.apiKey && app.options.apiKey !== 'YOUR_API_KEY') {
+                firebase.firestore().collection('bug_reports').add(report);
+            }
+        }
+    } catch(e) {}
+
+    setTimeout(() => {
+        document.getElementById('rb-form-card').style.display = 'none';
+        const successEl = document.getElementById('rb-success');
+        successEl.style.display = 'flex';
+        const msgs = {
+            bug: 'Your bug report has been submitted. Our team will look into it shortly.',
+            feedback: 'Thank you for your feedback! We genuinely appreciate hearing from our players.',
+            suggestion: 'Your feature request has been noted. We review all suggestions carefully.'
+        };
+        document.getElementById('rb-success-msg').textContent = msgs[currentType];
+        btn.disabled = false;
+    }, 1000);
+}
+
+function resetForm() {
+    document.getElementById('rb-form-card').style.display = '';
+    document.getElementById('rb-success').style.display = 'none';
+    document.getElementById('rb-name').value = '';
+    document.getElementById('rb-email').value = '';
+    document.getElementById('rb-page').value = '';
+    document.getElementById('rb-desc').value = '';
+    document.getElementById('rb-submit-btn').innerHTML = '<i class="fas fa-paper-plane"></i> Submit Report';
+    setType('bug', document.querySelector('[data-type="bug"]'));
+}
+
+function showToast(msg, isError = false) {
+    const toast = document.getElementById('rb-toast');
+    toast.textContent = msg;
+    toast.style.background = isError ? 'linear-gradient(135deg,#ff416c,#ff4b2b)' : 'linear-gradient(135deg,#00d2ff,#3a7bd5)';
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3500);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+    if (hamburger && navLinks) {
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('open');
+            navLinks.classList.toggle('open');
+        });
+    }
+    const supportTrigger = document.getElementById('support-trigger');
+    const supportSidebar = document.getElementById('support-sidebar');
+    const closeSidebarBtn = document.getElementById('close-sidebar');
+    const supportOverlay = document.getElementById('support-overlay');
+    function openSupport() { if (supportSidebar) supportSidebar.style.width = '280px'; if (supportOverlay) supportOverlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeSupport() { if (supportSidebar) supportSidebar.style.width = '0'; if (supportOverlay) supportOverlay.classList.remove('active'); document.body.style.overflow = ''; }
+    if (supportTrigger) supportTrigger.addEventListener('click', e => { e.stopPropagation(); openSupport(); });
+    if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', closeSupport);
+    if (supportOverlay) supportOverlay.addEventListener('click', closeSupport);
+
+    // Auto-fill user info if logged in
+    try {
+        const user = JSON.parse(localStorage.getItem('sg_user') || 'null');
+        if (user) {
+            if (user.displayName) document.getElementById('rb-name').value = user.displayName;
+            if (user.email) document.getElementById('rb-email').value = user.email;
+        }
+    } catch(e) {}
+});
+</script>
+</body>
+</html>
