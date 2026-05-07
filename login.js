@@ -134,7 +134,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Auth state observer
     auth.onAuthStateChanged(user => {
         if (user && user.emailVerified) {
-            // Save to localStorage
             localStorage.setItem('sg_user', JSON.stringify({
                 uid: user.uid,
                 displayName: user.displayName || user.email,
@@ -144,7 +143,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }));
             showLoggedIn(user);
         } else if (user && !user.emailVerified) {
-            // Signed in but not verified — sign out silently
             auth.signOut();
             localStorage.removeItem('sg_user');
             loginCard.style.display = 'block';
@@ -172,7 +170,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 const user = result.user;
 
                 if (!user.emailVerified) {
-                    // Keep the user signed in briefly to allow resend, then sign out
                     window._unverifiedUser = user;
                     document.getElementById('resend-verify-box').style.display = 'block';
                     await auth.signOut();
@@ -240,7 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Send verification email
                 await user.sendEmailVerification();
 
-                // Save to Firestore (unverified flag)
+                // Save to Firestore
                 await saveUserToFirestore(user, username);
 
                 // Sign out until verified
@@ -275,10 +272,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btnResend.addEventListener('click', async () => {
             const email = document.getElementById('login-email').value.trim();
             const password = document.getElementById('login-password').value;
-            if (!email || !password) {
-                showToast('Enter your email and password above first.', true);
-                return;
-            }
+            if (!email || !password) { showToast('Enter your email and password above first.', true); return; }
             btnResend.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
             btnResend.disabled = true;
             try {
